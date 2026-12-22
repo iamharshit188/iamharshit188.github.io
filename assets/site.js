@@ -21,23 +21,23 @@ $$('[data-at]').forEach(b=>b.onclick=()=>{tone=b.dataset.at;try{localStorage.ton
 // Sound: an original piece, made up as it plays. Slow pads underneath,
 // soft plucked notes wandering over them, and a long echo. Nothing is downloaded.
 const hz=n=>440*2**((n-69)/12);
-const chords=[[45,57,60,64,71],[41,53,60,64,69],[48,55,60,67,74],[43,55,59,62,69]]; // MIDI notes
+const chords=[[40,52,55,59,66],[36,48,55,59,64],[43,50,55,62,69],[38,50,54,57,64]]; // MIDI notes
 let ac,out,echo,timer,next,step,spot=2;
 const voice=(type,n,t,len,vol,attack,to,cut)=>{
   const o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();
   o.type=type;o.frequency.value=hz(n);o.detune.value=Math.random()*8-4;f.type='lowpass';f.frequency.value=cut;
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+attack);g.gain.setTargetAtTime(0,t+attack,(len-attack)/4);
   o.connect(f).connect(g).connect(to);o.start(t);o.stop(t+len+.6);o.onended=()=>g.disconnect()};
-const beat=.36,bar=16;
+const beat=.58,bar=16;
 const fill=()=>{ // look ahead, so it keeps going when the tab is in the background
   if(next<ac.currentTime)next=ac.currentTime+.1;
   while(next<ac.currentTime+2.5){
     const i=step%bar,c=chords[Math.floor(step/bar)%chords.length];
-    if(!i){for(const n of c.slice(1))voice('triangle',n,next,beat*bar+2,.05,2.2,out,700);voice('sine',c[0],next,beat*bar+1,.13,.8,out,400)}
+    if(!i){for(const n of c.slice(1))voice('triangle',n,next,beat*bar+3,.055,3.6,out,520);voice('sine',c[0],next,beat*bar+2,.15,1.6,out,300)}
     if(step>=8&&Math.random()<(i%2?.45:.8)){
-      const pool=c.slice(1).flatMap(n=>[n+12,n+24]).sort((a,b)=>a-b);
+      const pool=c.slice(1).flatMap(n=>[n,n+12]).sort((a,b)=>a-b);
       spot=Math.max(0,Math.min(pool.length-1,spot+Math.floor(Math.random()*5)-2));
-      voice('sine',pool[spot],next+Math.random()*.012,1.5,.075,.008,echo,2600);voice('triangle',pool[spot]+12,next,.5,.012,.005,echo,3200)}
+      voice('sine',pool[spot],next+Math.random()*.012,2.6,.085,.014,echo,1700);voice('triangle',pool[spot]+12,next,.9,.01,.01,echo,2000)}
     next+=beat;step++}
 };
 const sound=on=>{
@@ -47,7 +47,7 @@ const sound=on=>{
       ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=0;
       const lim=ac.createDynamicsCompressor();out.connect(lim).connect(ac.destination);
       echo=ac.createGain();const d=ac.createDelay(2),fb=ac.createGain(),wet=ac.createGain(),lp=ac.createBiquadFilter();
-      d.delayTime.value=beat*3;fb.gain.value=.48;wet.gain.value=.5;lp.type='lowpass';lp.frequency.value=1700;
+      d.delayTime.value=beat*3;fb.gain.value=.48;wet.gain.value=.5;lp.type='lowpass';lp.frequency.value=1100;
       echo.connect(out);echo.connect(d);d.connect(lp).connect(fb).connect(d);lp.connect(wet).connect(out)}
     clearTimeout(ac.off);ac.resume();next=ac.currentTime+.1;step=0;fill();timer=setInterval(fill,700)
   }else{clearInterval(timer);ac.off=setTimeout(()=>ac.suspend(),1800)}

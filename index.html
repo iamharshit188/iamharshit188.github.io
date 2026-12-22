@@ -1,1323 +1,152 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Harshit Tiwari | Portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        neon: {
-                            yellow: '#EBFF00',
-                            pink: '#FF00FF',
-                            cyan: '#00FFFF',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <script crossorigin src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.23.10/babel.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-
-    <style>
-      /* ── THEME TOKENS ───────────────────────────────────────── */
-      [data-theme="dark"] {
-        --bg:       #0A0A0A;
-        --bg2:      #111111;
-        --bg-nav:   rgba(10,10,10,0.88);
-        --bg-card:  rgba(17,17,17,0.85);
-        --bg-card2: rgba(17,17,17,0.65);
-        --bg-hover: #1a1800;
-        --fg:       #ffffff;
-        --fg70:     rgba(255,255,255,0.7);
-        --fg50:     rgba(255,255,255,0.5);
-        --fg45:     rgba(255,255,255,0.45);
-        --fg40:     rgba(255,255,255,0.4);
-        --fg35:     rgba(255,255,255,0.35);
-        --fg30:     rgba(255,255,255,0.3);
-        --fg25:     rgba(255,255,255,0.25);
-        --fg20:     rgba(255,255,255,0.2);
-        --fg15:     rgba(255,255,255,0.15);
-        --fg10:     rgba(255,255,255,0.1);
-        --fg8:      rgba(255,255,255,0.08);
-        --fg5:      rgba(255,255,255,0.05);
-        --fg3:      rgba(255,255,255,0.03);
-        --fg2:      rgba(255,255,255,0.02);
-        --border:   rgba(255,255,255,0.1);
-        --border2:  rgba(255,255,255,0.2);
-        --grid-line: rgba(255,255,255,0.05);
-      }
-      [data-theme="light"] {
-        --bg:       #F5F5F0;
-        --bg2:      #E8E8E3;
-        --bg-nav:   rgba(245,245,240,0.92);
-        --bg-card:  rgba(225,225,220,0.9);
-        --bg-card2: rgba(225,225,220,0.75);
-        --bg-hover: #F5F0CC;
-        --fg:       #0A0A0A;
-        --fg70:     rgba(0,0,0,0.7);
-        --fg50:     rgba(0,0,0,0.5);
-        --fg45:     rgba(0,0,0,0.45);
-        --fg40:     rgba(0,0,0,0.4);
-        --fg35:     rgba(0,0,0,0.35);
-        --fg30:     rgba(0,0,0,0.3);
-        --fg25:     rgba(0,0,0,0.25);
-        --fg20:     rgba(0,0,0,0.2);
-        --fg15:     rgba(0,0,0,0.12);
-        --fg10:     rgba(0,0,0,0.08);
-        --fg8:      rgba(0,0,0,0.06);
-        --fg5:      rgba(0,0,0,0.04);
-        --fg3:      rgba(0,0,0,0.025);
-        --fg2:      rgba(0,0,0,0.02);
-        --border:   rgba(0,0,0,0.1);
-        --border2:  rgba(0,0,0,0.18);
-        --grid-line: rgba(0,0,0,0.06);
-      }
-
-      body {
-        background-color: var(--bg);
-        color: var(--fg);
-        transition: background-color 0.3s ease, color 0.3s ease;
-      }
-
-      .font-display { font-family: 'Archivo Black', sans-serif; }
-      .font-mono { font-family: 'Space Mono', monospace; }
-      html { scroll-behavior: smooth; }
-
-      /* Scrollbar */
-      ::-webkit-scrollbar { width: 8px; }
-      ::-webkit-scrollbar-track { background: var(--bg); border-left: 2px solid var(--bg2); }
-      ::-webkit-scrollbar-thumb { background: #EBFF00; border: 2px solid var(--bg); }
-      ::-webkit-scrollbar-thumb:hover { background: #FF00FF; }
-
-      /* Marquee */
-      @keyframes marquee {
-        0% { transform: translateX(0); }
-        100% { transform: translateX(-50%); }
-      }
-      .animate-marquee { animation: marquee 28s linear infinite; }
-
-      /* FadeIn */
-      @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(12px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-      .animate-fadeIn { animation: fadeIn 0.25s ease forwards; }
-
-      /* Modal */
-      @keyframes modalIn {
-        from { opacity: 0; transform: scale(0.95) translateY(20px); }
-        to { opacity: 1; transform: scale(1) translateY(0); }
-      }
-      .animate-modalIn { animation: modalIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-
-      /* Modal scroll */
-      .modal-scroll::-webkit-scrollbar { width: 8px; }
-      .modal-scroll::-webkit-scrollbar-track { background: #111; border-left: 2px solid #fff; }
-      .modal-scroll::-webkit-scrollbar-thumb { background: #EBFF00; border: 2px solid #111; }
-
-      /* Repo card */
-      .repo-card:hover { transform: translate(-3px, -3px); }
-      .repo-card { transition: transform 0.15s ease; }
-
-      /* Scanline */
-      @keyframes scanline {
-        0% { top: -2%; }
-        100% { top: 102%; }
-      }
-      .animate-scanline { animation: scanline 3s linear infinite; }
-
-      /* Glitch */
-      @keyframes glitch {
-        0%, 100% { transform: translate(0); }
-        20% { transform: translate(-3px, 2px); color: #FF00FF; }
-        40% { transform: translate(3px, -2px); color: #00FFFF; }
-        60% { transform: translate(-2px, 3px); color: #EBFF00; }
-        80% { transform: translate(2px, -1px); }
-      }
-      .animate-glitch { animation: glitch 0.4s ease forwards; }
-
-      /* Kernel boot */
-      @keyframes kernelBoot {
-        from { opacity: 0; transform: translateY(4px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-      .animate-kernelBoot { animation: kernelBoot 0.08s ease forwards; }
-
-      /* Terminal scroll */
-      .terminal-scroll::-webkit-scrollbar { width: 6px; }
-      .terminal-scroll::-webkit-scrollbar-track { background: #000; }
-      .terminal-scroll::-webkit-scrollbar-thumb { background: #00FF41; }
-
-      body.has-custom-cursor * { cursor: none !important; }
-
-      @keyframes charSlideUp {
-        from { transform: translateY(110%); opacity: 0; }
-        to { transform: translateY(0); opacity: 1; }
-      }
-      @keyframes loaderSlideOut {
-        from { transform: translateY(0); }
-        to { transform: translateY(-100%); }
-      }
-      .loader-exit { animation: loaderSlideOut 0.75s cubic-bezier(0.76, 0, 0.24, 1) forwards; }
-      @keyframes grow { from { width: 0; } to { width: 100%; } }
-
-      .noise-overlay {
-        position: fixed; inset: 0; pointer-events: none;
-        z-index: 9997; opacity: 0.04;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
-        background-size: 200px 200px;
-      }
-
-      .reveal {
-        opacity: 0;
-        transform: translateY(48px);
-        transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-      .reveal.in-view { opacity: 1; transform: translateY(0); }
-      .reveal-delay-1 { transition-delay: 0.1s; }
-      .reveal-delay-2 { transition-delay: 0.2s; }
-      .reveal-delay-3 { transition-delay: 0.3s; }
-      .reveal-delay-4 { transition-delay: 0.4s; }
-
-      .project-img-wrap { overflow: hidden; }
-      .project-img-wrap img {
-        transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
-        transform: scale(1.08);
-        filter: grayscale(80%);
-      }
-      .project-img-wrap:hover img {
-        transform: scale(1.0);
-        filter: grayscale(0%);
-      }
-
-      .skill-tag {
-        transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
-        color: var(--fg45);
-        border-color: var(--border);
-        background: transparent;
-      }
-      .skill-tag:hover {
-        background: #EBFF00 !important;
-        color: #000 !important;
-        transform: translate(-2px, -2px);
-        border-color: #EBFF00 !important;
-      }
-
-      @keyframes dotpulse {
-        0%, 100% { box-shadow: 0 0 0 0 rgba(255,0,255,0.6); }
-        50% { box-shadow: 0 0 0 8px rgba(255,0,255,0); }
-      }
-      .pulse-dot { animation: dotpulse 2s ease infinite; }
-
-      .hover-ul {
-        background-image: linear-gradient(currentColor, currentColor);
-        background-size: 0% 2px;
-        background-repeat: no-repeat;
-        background-position: 0 100%;
-        transition: background-size 0.4s ease;
-      }
-      .hover-ul:hover { background-size: 100% 2px; }
-
-      .bg-proj-num {
-        -webkit-text-stroke: 1px var(--fg5);
-        color: transparent;
-        user-select: none;
-        pointer-events: none;
-        line-height: 1;
-      }
-      .stat-num { text-shadow: 0 0 40px rgba(235,255,0,0.4); }
-      .section-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; }
-      .hero-glow { background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(235,255,0,0.05) 0%, transparent 70%); }
-      .nav-blur { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-      @keyframes lineGrow { from { width: 0; } to { width: 100%; } }
-      .line-anim { animation: lineGrow 0.8s cubic-bezier(0.16,1,0.3,1) forwards; }
-      @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
-      .cursor-blink { animation: blink 1s step-end infinite; }
-      .contact-shadow { text-shadow: 5px 5px 0px rgba(0,0,0,0.25); }
-
-      /* Nav links themed */
-      .nav-link { color: var(--fg45); transition: color 0.2s; }
-      .nav-link:hover { color: var(--fg); }
-
-      /* Theme-aware border */
-      .t-border { border-color: var(--border); }
-      .t-border2 { border-color: var(--border2); }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harshit Tiwari | Portfolio</title>
+<meta name="description" content="Harshit Tiwari, final-year CSE student in Lucknow. Projects in machine learning, web, mobile and Android kernels, and what broke along the way.">
+<meta property="og:title" content="Harshit Tiwari">
+<meta property="og:description" content="I try things, break them, and build them again. ML, web, mobile and kernel projects.">
+<meta name="theme-color" content="#1f49c6">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>try{if(localStorage.theme)document.documentElement.dataset.theme=localStorage.theme}catch{}</script>
 </head>
 <body>
-    <div id="root"></div>
-
-    <script type="text/babel">
-        const { useState, useEffect, useRef, useCallback } = React;
-
-        // ─── ICONS ────────────────────────────────────────────────────────────
-        const Icon = ({ path, size = 24, className = "", strokeWidth = 2 }) => (
-            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className={className}>{path}</svg>
-        );
-        const Github = (p) => <Icon {...p} path={<><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></>} />;
-        const Linkedin = (p) => <Icon {...p} path={<><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></>} />;
-        const Mail = (p) => <Icon {...p} path={<><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></>} />;
-        const ExternalLink = (p) => <Icon {...p} path={<><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></>} />;
-        const Terminal = (p) => <Icon {...p} path={<><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></>} />;
-        const Code = (p) => <Icon {...p} path={<><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></>} />;
-        const Award = (p) => <Icon {...p} path={<><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></>} />;
-        const ChevronDown = (p) => <Icon {...p} path={<polyline points="6 9 12 15 18 9"/>} />;
-        const Moon = (p) => <Icon {...p} path={<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>} />;
-        const Sun = (p) => <Icon {...p} path={<><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></>} />;
-        const Star = (p) => <Icon {...p} path={<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>} />;
-        const X = (p) => <Icon {...p} path={<><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></>} />;
-        const GitFork = (p) => <Icon {...p} path={<><circle cx="12" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><path d="M6 9v2c0 .6.4 1 1 1h8a1 1 0 0 0 1-1V9"/><line x1="12" y1="12" x2="12" y2="15"/></>} />;
-        const Layers = (p) => <Icon {...p} path={<><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></>} />;
-        const ArrowRight = (p) => <Icon {...p} path={<><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></>} />;
-
-        // ─── LANG COLORS ──────────────────────────────────────────────────────
-        const langColors = {
-            "JavaScript": "#f1e05a", "TypeScript": "#2b7489", "Python": "#3572A5",
-            "Dart": "#00B4AB", "C": "#555555", "C++": "#f34b7d", "Java": "#b07219",
-            "HTML": "#e34c26", "CSS": "#563d7c", "Shell": "#89e051", "Rust": "#dea584",
-            "Go": "#00ADD8", "Kotlin": "#F18E33", "Swift": "#ffac45",
-            "Jupyter Notebook": "#DA5B0B", "Ruby": "#701516", "Solidity": "#AA6746",
-        };
-
-        // ─── INTRO LOADER (always dark — cinematic) ───────────────────────────
-        const IntroLoader = ({ onComplete }) => {
-            const [exiting, setExiting] = useState(false);
-            useEffect(() => {
-                const t1 = setTimeout(() => setExiting(true), 1700);
-                const t2 = setTimeout(() => onComplete(), 2500);
-                return () => { clearTimeout(t1); clearTimeout(t2); };
-            }, []);
-            return (
-                <div className={`fixed inset-0 z-[400] flex flex-col items-center justify-center ${exiting ? 'loader-exit' : ''}`}
-                     style={{background:'#0A0A0A'}}>
-                    <div className="font-display text-6xl md:text-9xl uppercase tracking-tighter mb-8 select-none"
-                         style={{color:'#ffffff'}}>
-                        HT<span style={{color:'#EBFF00'}}>.</span>DEV
-                    </div>
-                    <div className="w-48 h-[2px] overflow-hidden" style={{background:'rgba(255,255,255,0.1)'}}>
-                        <div className="h-full bg-[#EBFF00]" style={{animation:'grow 1.5s cubic-bezier(0.16,1,0.3,1) forwards'}}></div>
-                    </div>
-                    <div className="mt-4 font-mono text-xs uppercase tracking-widest" style={{color:'rgba(255,255,255,0.2)'}}>Loading portfolio</div>
-                </div>
-            );
-        };
-
-        // ─── ANIMATED TEXT (char by char) ─────────────────────────────────────
-        const AnimatedText = ({ text, className = '', charDelay = 0.045, startDelay = 0 }) => (
-            <span style={{display:'block', overflow:'hidden'}} className={className}>
-                {text.split('').map((ch, i) => (
-                    <span key={i} style={{
-                        display: 'inline-block',
-                        animation: `charSlideUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) ${startDelay + i * charDelay}s both`
-                    }}>{ch === ' ' ? ' ' : ch}</span>
-                ))}
-            </span>
-        );
-
-        // ─── MAGNETIC BUTTON ──────────────────────────────────────────────────
-        const MagBtn = ({ children, onClick, className = '', href, target, rel, style: extStyle = {} }) => {
-            const ref = useRef(null);
-            const onMove = (e) => {
-                const el = ref.current; if (!el) return;
-                const r = el.getBoundingClientRect();
-                const x = (e.clientX - r.left - r.width / 2) * 0.3;
-                const y = (e.clientY - r.top - r.height / 2) * 0.3;
-                el.style.transform = `translate(${x}px, ${y}px)`;
-            };
-            const onLeave = () => { if (ref.current) ref.current.style.transform = 'translate(0,0)'; };
-            const style = { transition: 'transform 0.45s cubic-bezier(0.16,1,0.3,1)', ...extStyle };
-            if (href) return (
-                <a ref={ref} href={href} target={target} rel={rel} className={className}
-                   style={style} onMouseMove={onMove} onMouseLeave={onLeave}>{children}</a>
-            );
-            return (
-                <button ref={ref} onClick={onClick} className={className}
-                        style={style} onMouseMove={onMove} onMouseLeave={onLeave}>{children}</button>
-            );
-        };
-
-        // ─── ANIMATED COUNTER ─────────────────────────────────────────────────
-        const AnimCounter = ({ target, suffix = '', prefix = '' }) => {
-            const [val, setVal] = useState(0);
-            const ref = useRef(null);
-            const started = useRef(false);
-            useEffect(() => {
-                const obs = new IntersectionObserver(([entry]) => {
-                    if (entry.isIntersecting && !started.current) {
-                        started.current = true;
-                        const start = performance.now();
-                        const dur = 1800;
-                        const tick = (now) => {
-                            const prog = Math.min((now - start) / dur, 1);
-                            const ease = 1 - Math.pow(1 - prog, 4);
-                            setVal(Math.floor(ease * target));
-                            if (prog < 1) requestAnimationFrame(tick);
-                        };
-                        requestAnimationFrame(tick);
-                        obs.disconnect();
-                    }
-                }, { threshold: 0.5 });
-                if (ref.current) obs.observe(ref.current);
-                return () => obs.disconnect();
-            }, [target]);
-            return <span ref={ref}>{prefix}{val}{suffix}</span>;
-        };
-
-        // ─── KERNEL MODE OVERLAY (always dark) ────────────────────────────────
-        const KernelModeOverlay = ({ onClose }) => {
-            const lines = [
-                "> KERNEL MODE ACTIVATED",
-                "> USER: harshit@harshit-dev",
-                "> UID: 0 (ROOT)",
-                "> KERNEL: Linux 6.12.0-harshit-custom #7 SMP PREEMPT_RT",
-                "> UPTIME: 7 years, building since age 14",
-                "> CPU: Snapdragon SM6225 (patched by this guy)",
-                "> MODULES: pytorch llama3 yolov8 flutter supabase",
-                "> CURRENT_TASK: [WaterPlane AI] environmental_monitoring.py",
-                "> LAST_COMMIT: \"fine-tune llama3 on synthetic forensics dataset\"",
-                "> STATUS: all systems nominal ✓",
-                ">",
-                "> press [ESC] or click EXIT to return to userspace",
-            ];
-            const [visibleLines, setVisibleLines] = useState([]);
-            const [booting, setBooting] = useState(true);
-
-            useEffect(() => {
-                let i = 0;
-                const t = setInterval(() => {
-                    if (i < lines.length) { setVisibleLines(prev => [...prev, lines[i]]); i++; }
-                    else { setBooting(false); clearInterval(t); }
-                }, 80);
-                return () => clearInterval(t);
-            }, []);
-
-            useEffect(() => {
-                const h = (e) => { if (e.key === 'Escape') onClose(); };
-                window.addEventListener('keydown', h);
-                return () => window.removeEventListener('keydown', h);
-            }, []);
-
-            return (
-                <div className="fixed inset-0 z-[200] bg-black overflow-hidden" style={{fontFamily:'Space Mono,monospace'}}>
-                    <div className="animate-scanline absolute left-0 w-full h-[2px] pointer-events-none" style={{background:'rgba(0,255,65,0.4)'}}></div>
-                    <div className="h-full flex flex-col justify-between p-6 md:p-12 overflow-auto terminal-scroll">
-                        <div>
-                            <div className="text-[#00FF41] text-xs md:text-sm mb-6 opacity-60">BIOS v2.4 | BBD UNIVERSITY — HARSHIT TIWARI SYSTEMS</div>
-                            {visibleLines.map((line, i) => (
-                                <div key={i} className="animate-kernelBoot text-[#00FF41] text-sm md:text-base mb-1 leading-relaxed">{line}</div>
-                            ))}
-                            {booting && <span className="text-[#00FF41] animate-pulse">_</span>}
-                        </div>
-                        <div className="mt-8">
-                            <button onClick={onClose} className="border-2 border-[#00FF41] text-[#00FF41] font-bold px-6 py-3 text-sm uppercase tracking-widest hover:bg-[#00FF41] hover:text-black transition-colors">
-                                [ EXIT KERNEL MODE ]
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            );
-        };
-
-        // ─── SECRET TERMINAL (always dark) ────────────────────────────────────
-        const SecretTerminal = ({ onClose }) => {
-            const [history, setHistory] = useState([
-                { type: 'system', text: 'harshit@portfolio terminal v1.0 — type "help" for commands' }
-            ]);
-            const [input, setInput] = useState('');
-            const inputRef = useRef(null);
-            const bottomRef = useRef(null);
-
-            const allSkills = {
-                "Languages": ["Python", "TypeScript", "C++", "JavaScript", "Shell"],
-                "AI/ML": ["PyTorch", "Llama-3", "BERT", "OpenCV", "LSTM", "ARIMA", "Agentic Pipelines"],
-                "Frontend": ["React.js", "Next.js", "Flutter", "Tailwind CSS", "Riverpod"],
-                "Backend": ["FastAPI", "Node.js", "Supabase", "PostgreSQL", "Firebase", "MongoDB"],
-                "Systems": ["Linux Kernel", "Docker", "Git", "FFmpeg", "Lightning AI", "Claude Code"]
-            };
-
-            const commands = {
-                help: () => "Available: whoami, ls skills/, cat manifesto.txt, git log, uname -a, clear, sudo make coffee",
-                whoami: () => "harshit.tiwari — full-stack dev, kernel hacker, ai engineer. building waterplane.",
-                "ls skills/": () => Object.entries(allSkills).map(([k,v]) => `${k}/\n  ${v.join('  ')}`).join('\n'),
-                "uname -a": () => "Linux harshit-dev 6.12.0-harshit-custom #7 SMP x86_64 GNU/Linux",
-                "git log --oneline -5": () =>
-                    "a3f91c2 fine-tune llama3 on synthetic forensics dataset\n" +
-                    "b82de10 add yolov8 uas tracking pipeline with numpy telemetry\n" +
-                    "c17aa43 deploy vaayu-darshak cnn+lstm+arima ensemble to prod\n" +
-                    "d90ff81 patch SM6225 kernel: fix thermal throttle on sustained load\n" +
-                    "e44bc09 ship automotive crm with 7-tier rbac + supabase rls",
-                "cat manifesto.txt": () => "Ship fast. Go deep. Kernel or cloud — it doesn't matter. Build things that work.",
-                "sudo make coffee": () => "Error: coffee: command not found. Try: sudo apt install coffee",
-                clear: () => null,
-            };
-
-            useEffect(() => { inputRef.current?.focus(); }, []);
-            useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [history]);
-
-            const handleSubmit = (e) => {
-                e.preventDefault();
-                const cmd = input.trim().toLowerCase();
-                if (!cmd) return;
-                if (cmd === 'clear') { setHistory([{ type: 'system', text: 'cleared.' }]); setInput(''); return; }
-                const output = commands[cmd] ? commands[cmd]() : `command not found: ${cmd}. try 'help'`;
-                setHistory(prev => [...prev, { type: 'input', text: `harshit@portfolio:~$ ${input}` }, { type: 'output', text: output }]);
-                setInput('');
-            };
-
-            return (
-                <div className="fixed bottom-4 right-4 z-[150] w-[min(500px,calc(100vw-2rem))]" style={{fontFamily:'Space Mono,monospace'}}>
-                    <div className="border-[3px] border-[#00FF41] bg-[#0a0a0a] shadow-[6px_6px_0px_0px_#00FF41]">
-                        <div className="flex items-center justify-between bg-[#00FF41] px-3 py-2">
-                            <span className="text-black text-xs font-bold uppercase tracking-wider">harshit@portfolio:~$</span>
-                            <button onClick={onClose} className="text-black hover:text-[#FF00FF] transition-colors"><X size={16}/></button>
-                        </div>
-                        <div className="h-[260px] overflow-y-auto p-3 terminal-scroll">
-                            {history.map((item, i) => (
-                                <div key={i} className={`text-xs mb-1 leading-relaxed whitespace-pre-wrap ${item.type === 'input' ? 'text-[#EBFF00]' : item.type === 'system' ? 'text-[#00FF41] opacity-60' : 'text-[#00FF41]'}`}>
-                                    {item.text}
-                                </div>
-                            ))}
-                            <div ref={bottomRef}/>
-                        </div>
-                        <form onSubmit={handleSubmit} className="flex border-t border-[#00FF41]">
-                            <span className="text-[#00FF41] text-xs px-2 py-2 opacity-60 flex-shrink-0">$</span>
-                            <input ref={inputRef} value={input} onChange={e => setInput(e.target.value)}
-                                className="flex-1 bg-transparent text-[#00FF41] text-xs py-2 pr-2 focus:outline-none"
-                                autoComplete="off" spellCheck={false}/>
-                        </form>
-                    </div>
-                </div>
-            );
-        };
-
-        // ─── EXPLORE MODAL (always dark) ──────────────────────────────────────
-        const ExploreModal = ({ onClose }) => {
-            const [repos, setRepos] = useState([]);
-            const [loading, setLoading] = useState(true);
-            const [error, setError] = useState(null);
-            const [filter, setFilter] = useState('');
-            const [langFilter, setLangFilter] = useState('ALL');
-
-            useEffect(() => {
-                const fetchRepos = async () => {
-                    try {
-                        const res = await fetch('https://api.github.com/users/iamharshit188/repos?sort=updated&per_page=100');
-                        if (!res.ok) throw new Error('GitHub API error');
-                        const data = await res.json();
-                        const own = data.filter(r => !r.fork);
-                        own.sort((a, b) => b.stargazers_count - a.stargazers_count);
-                        setRepos(own);
-                    } catch(e) {
-                        setError('Could not load repos. Check your connection.');
-                    } finally { setLoading(false); }
-                };
-                fetchRepos();
-                const handleKey = (e) => { if (e.key === 'Escape') onClose(); };
-                window.addEventListener('keydown', handleKey);
-                return () => window.removeEventListener('keydown', handleKey);
-            }, []);
-
-            const languages = ['ALL', ...Array.from(new Set(repos.map(r => r.language).filter(Boolean)))];
-            const filtered = repos.filter(r => {
-                const matchesSearch = r.name.toLowerCase().includes(filter.toLowerCase()) ||
-                    (r.description || '').toLowerCase().includes(filter.toLowerCase());
-                const matchesLang = langFilter === 'ALL' || r.language === langFilter;
-                return matchesSearch && matchesLang;
-            });
-
-            return (
-                <div className="fixed inset-0 z-[100] flex items-center justify-center p-4"
-                    style={{background:'rgba(0,0,0,0.85)'}}
-                    onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-                    <div className="animate-modalIn w-full max-w-5xl max-h-[90vh] bg-[#0a0a0a] border-[3px] border-white shadow-[10px_10px_0px_0px_#FF00FF] flex flex-col">
-                        <div className="flex items-center justify-between border-b-[3px] border-white p-4 md:p-6 bg-[#EBFF00] flex-shrink-0">
-                            <div className="flex items-center gap-3">
-                                <Layers size={28} className="text-black"/>
-                                <div>
-                                    <h2 className="font-display text-2xl md:text-3xl uppercase text-black leading-none">All Projects</h2>
-                                    <p className="font-mono text-xs text-black mt-0.5">github.com/iamharshit188 — own repos only</p>
-                                </div>
-                            </div>
-                            <button onClick={onClose} className="border-[3px] border-black p-1.5 bg-white hover:bg-[#FF00FF] hover:text-white transition-colors shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] active:shadow-none active:translate-x-[2px] active:translate-y-[2px]">
-                                <X size={22} className="text-black"/>
-                            </button>
-                        </div>
-                        {!loading && !error && (
-                            <div className="flex flex-col sm:flex-row gap-3 p-4 border-b-[3px] border-white bg-[#111] flex-shrink-0">
-                                <input type="text" placeholder="SEARCH REPOS..." value={filter} onChange={e => setFilter(e.target.value)}
-                                    className="font-mono font-bold text-sm border-[2px] border-white px-3 py-2 bg-[#0a0a0a] text-white focus:outline-none focus:border-[#EBFF00] flex-1 uppercase placeholder:text-gray-600"/>
-                                <div className="flex gap-2 overflow-x-auto pb-1 sm:pb-0">
-                                    {languages.slice(0, 8).map(lang => (
-                                        <button key={lang} onClick={() => setLangFilter(lang)}
-                                            className={`font-mono text-xs font-bold border-[2px] px-3 py-1 whitespace-nowrap transition-colors ${langFilter === lang ? 'bg-white text-black border-white' : 'border-white/40 text-white/60 hover:bg-[#EBFF00] hover:text-black hover:border-[#EBFF00]'}`}>
-                                            {lang}
-                                        </button>
-                                    ))}
-                                </div>
-                            </div>
-                        )}
-                        <div className="flex-1 overflow-y-auto modal-scroll p-4 md:p-6">
-                            {loading && (
-                                <div className="flex flex-col items-center justify-center h-48 gap-4">
-                                    <div className="font-display text-2xl uppercase animate-pulse text-[#EBFF00]">LOADING...</div>
-                                    <div className="font-mono text-sm text-gray-500">Fetching from GitHub API</div>
-                                </div>
-                            )}
-                            {error && (
-                                <div className="border-[3px] border-white p-6 bg-[#FF00FF]">
-                                    <p className="font-display text-xl uppercase text-white">{error}</p>
-                                </div>
-                            )}
-                            {!loading && !error && (
-                                <>
-                                    <p className="font-mono text-xs mb-4 text-gray-500 uppercase">{filtered.length} repo{filtered.length !== 1 ? 's' : ''} found</p>
-                                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                                        {filtered.map((repo) => (
-                                            <a key={repo.id} href={repo.html_url} target="_blank" rel="noreferrer"
-                                                className="repo-card block border-[2px] border-white/20 p-4 bg-[#111] hover:border-[#EBFF00] hover:shadow-[4px_4px_0px_0px_#EBFF00] transition-all"
-                                                style={{textDecoration:'none'}}>
-                                                <div className="flex items-start justify-between mb-2 gap-2">
-                                                    <h3 className="font-display text-base uppercase leading-tight text-white break-all">{repo.name}</h3>
-                                                    <ExternalLink size={14} className="text-gray-600 flex-shrink-0 mt-0.5"/>
-                                                </div>
-                                                {repo.description && (
-                                                    <p className="font-mono text-xs text-gray-500 mb-3 leading-relaxed line-clamp-2">{repo.description}</p>
-                                                )}
-                                                <div className="flex items-center justify-between mt-auto pt-2 border-t border-white/10">
-                                                    <div className="flex items-center gap-3">
-                                                        {repo.language && (
-                                                            <span className="flex items-center gap-1 font-mono text-xs font-bold text-white/60">
-                                                                <span className="w-2.5 h-2.5 rounded-full" style={{background: langColors[repo.language] || '#888'}}></span>
-                                                                {repo.language}
-                                                            </span>
-                                                        )}
-                                                    </div>
-                                                    <div className="flex items-center gap-3">
-                                                        {repo.stargazers_count > 0 && (
-                                                            <span className="flex items-center gap-1 font-mono text-xs text-gray-600"><Star size={11}/> {repo.stargazers_count}</span>
-                                                        )}
-                                                        {repo.forks_count > 0 && (
-                                                            <span className="flex items-center gap-1 font-mono text-xs text-gray-600"><GitFork size={11}/> {repo.forks_count}</span>
-                                                        )}
-                                                    </div>
-                                                </div>
-                                            </a>
-                                        ))}
-                                    </div>
-                                    {filtered.length === 0 && (
-                                        <div className="text-center py-16">
-                                            <p className="font-display text-2xl uppercase text-gray-700">NO REPOS FOUND</p>
-                                        </div>
-                                    )}
-                                </>
-                            )}
-                        </div>
-                        <div className="border-t-[3px] border-white p-3 bg-white flex-shrink-0">
-                            <a href="https://github.com/iamharshit188" target="_blank" rel="noreferrer"
-                                className="font-mono text-xs text-black font-bold uppercase hover:underline flex items-center gap-2">
-                                <Github size={14}/> View Full Profile on GitHub
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            );
-        };
-
-        // ─── MAIN COMPONENT ───────────────────────────────────────────────────
-        const NeoPortfolio = () => {
-            const [isMenuOpen, setIsMenuOpen] = useState(false);
-            const [isDark, setIsDark] = useState(true);
-            const [showExplore, setShowExplore] = useState(false);
-            const [konamiMode, setKonamiMode] = useState(false);
-            const [showTerminal, setShowTerminal] = useState(false);
-            const [logoClicks, setLogoClicks] = useState(0);
-            const [showLogoToast, setShowLogoToast] = useState(false);
-            const [logoGlitch, setLogoGlitch] = useState(false);
-            const [typewriterIdx, setTypewriterIdx] = useState(0);
-            const [loaded, setLoaded] = useState(false);
-
-            const typewriterTexts = [
-                "Building WaterPlane AI →",
-                "Fine-tuning Llama-3 →",
-                "Patching Linux Kernel →",
-                "Shipping on T4 GPU →",
-                "Training on ISRO Data →"
-            ];
-
-            const konamiSeq = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
-            const konamiRef = useRef([]);
-
-            // Console easter egg
-            useEffect(() => {
-                console.log('%c\n██╗  ██╗████████╗   ██████╗ ███████╗██╗   ██╗\n██║  ██║╚══██╔══╝   ██╔══██╗██╔════╝██║   ██║\n███████║   ██║      ██║  ██║█████╗  ██║   ██║\n██╔══██║   ██║      ██║  ██║██╔══╝  ╚██╗ ██╔╝\n██║  ██║   ██║      ██████╔╝███████╗ ╚████╔╝ \n╚═╝  ╚═╝   ╚═╝      ╚═════╝ ╚══════╝  ╚═══╝  \n', 'color: #EBFF00; background: #000; font-size: 10px; font-family: monospace;');
-                console.log('%c👋 Hey fellow dev — nice to see you in here.', 'color: #FF00FF; font-size: 14px; font-weight: bold;');
-                console.log('%cBuilt with React (in-browser Babel) + Tailwind. No build step. Just vibes.', 'color: #00FFFF; font-size: 12px;');
-                console.log('%cTry the Konami code ↑↑↓↓←→←→BA for a surprise.', 'color: #EBFF00; font-size: 12px;');
-                console.log('%c~ harshit | github.com/iamharshit188', 'color: #888; font-size: 11px;');
-            }, []);
-
-            // Theme toggle — writes to html data-theme attribute
-            useEffect(() => {
-                document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-            }, [isDark]);
-
-            // Custom cursor
-            useEffect(() => {
-                document.body.classList.add('has-custom-cursor');
-                const ring = document.createElement('div');
-                ring.style.cssText = 'position:fixed;width:36px;height:36px;border:2px solid #fff;border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);mix-blend-mode:difference;transition:width .3s cubic-bezier(0.16,1,0.3,1),height .3s cubic-bezier(0.16,1,0.3,1),border-color .3s ease;left:-100px;top:-100px;';
-                const dot = document.createElement('div');
-                dot.style.cssText = 'position:fixed;width:5px;height:5px;background:#fff;border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);mix-blend-mode:difference;left:-100px;top:-100px;';
-                document.body.appendChild(ring);
-                document.body.appendChild(dot);
-
-                let mx = 0, my = 0, cx = 0, cy = 0, raf;
-                const onMove = (e) => {
-                    mx = e.clientX; my = e.clientY;
-                    dot.style.left = mx + 'px'; dot.style.top = my + 'px';
-                    const hov = e.target.closest('a,button,[data-hover]');
-                    ring.style.width = hov ? '54px' : '36px';
-                    ring.style.height = hov ? '54px' : '36px';
-                    ring.style.borderColor = hov ? '#EBFF00' : '#fff';
-                };
-                const loop = () => {
-                    cx += (mx - cx) * 0.12; cy += (my - cy) * 0.12;
-                    ring.style.left = cx + 'px'; ring.style.top = cy + 'px';
-                    raf = requestAnimationFrame(loop);
-                };
-                loop();
-                document.addEventListener('mousemove', onMove);
-                return () => {
-                    document.body.classList.remove('has-custom-cursor');
-                    if (ring.parentNode) ring.parentNode.removeChild(ring);
-                    if (dot.parentNode) dot.parentNode.removeChild(dot);
-                    document.removeEventListener('mousemove', onMove);
-                    cancelAnimationFrame(raf);
-                };
-            }, []);
-
-            // Intersection observer for scroll reveals
-            useEffect(() => {
-                const obs = new IntersectionObserver(entries => {
-                    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); obs.unobserve(e.target); } });
-                }, { threshold: 0.07, rootMargin: '0px 0px -40px 0px' });
-                document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-                return () => obs.disconnect();
-            });
-
-            // Konami + backtick
-            useEffect(() => {
-                const handler = (e) => {
-                    konamiRef.current.push(e.key);
-                    if (konamiRef.current.length > konamiSeq.length) konamiRef.current.shift();
-                    if (konamiRef.current.join(',') === konamiSeq.join(',')) {
-                        setKonamiMode(true); konamiRef.current = [];
-                    }
-                    if (e.key === '`') setShowTerminal(prev => !prev);
-                };
-                window.addEventListener('keydown', handler);
-                return () => window.removeEventListener('keydown', handler);
-            }, []);
-
-            // Typewriter
-            useEffect(() => {
-                const t = setInterval(() => setTypewriterIdx(i => (i + 1) % typewriterTexts.length), 2800);
-                return () => clearInterval(t);
-            }, []);
-
-            // Body scroll lock
-            useEffect(() => {
-                document.body.style.overflow = (showExplore || konamiMode) ? 'hidden' : '';
-                return () => { document.body.style.overflow = ''; };
-            }, [showExplore, konamiMode]);
-
-            const handleLogoClick = () => {
-                const next = logoClicks + 1;
-                setLogoClicks(next);
-                if (next >= 7) {
-                    setLogoGlitch(true); setShowLogoToast(true); setLogoClicks(0);
-                    setTimeout(() => setLogoGlitch(false), 500);
-                    setTimeout(() => setShowLogoToast(false), 3000);
-                }
-            };
-
-            const scrollToSection = (id) => {
-                document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-                setIsMenuOpen(false);
-            };
-
-            const skills = {
-                "Languages": ["Python", "TypeScript", "C++", "JavaScript", "Shell"],
-                "AI / ML": ["PyTorch", "Llama-3", "BERT", "OpenCV", "LSTM", "ARIMA", "LLM Fine-Tuning", "Agentic Pipelines"],
-                "Frontend": ["React.js", "Next.js", "Flutter", "Tailwind CSS", "Riverpod", "Zod"],
-                "Backend": ["FastAPI", "Node.js", "Supabase", "PostgreSQL", "Firebase", "MongoDB", "SQLAlchemy"],
-                "Systems": ["Linux Kernel", "Docker", "Git", "FFmpeg", "Lightning AI", "Claude Code"]
-            };
-
-            const experience = [
-                {
-                    company: "WaterPlane",
-                    role: "Co-Founder & CTO",
-                    date: "Jul 2025 – Present",
-                    type: "Full-time",
-                    skills: ["AI/ML", "Product Engineering", "Start-up"],
-                    description: "Co-founding a deep-tech startup building AI-driven environmental monitoring solutions. Leading product vision, engineering roadmap, and team — translating satellite data pipelines into consumer-grade insights."
-                },
-                {
-                    company: "Confidential — Automotive CRM",
-                    role: "Freelance Full-Stack Developer",
-                    date: "Feb 2026 – Apr 2026",
-                    type: "Freelance · Remote",
-                    skills: ["Next.js", "TypeScript", "Supabase", "7-tier RBAC"],
-                    description: "Built a production CRM from scratch with a 7-tier RBAC system and Supabase RLS — unauthorized data access reduced to zero. Engineered a 13-step sales pipeline with dynamic quotation builder, automated GST calculation, and Cloudinary-integrated PDF generation via Supabase Edge Functions."
-                },
-                {
-                    company: "Legal Arena",
-                    role: "Freelance Full-Stack Developer",
-                    date: "Dec 2025 – Feb 2026",
-                    type: "Freelance · Remote",
-                    skills: ["React.js", "Firebase Auth", "Firestore", "RBAC"],
-                    description: "Delivered a secure SPA unifying reader/writer/admin roles under RBAC with Firebase Auth and real-time blog management and content moderation via Firestore."
-                },
-                {
-                    company: "Tannex & Curio",
-                    role: "Freelance Full-Stack Developer",
-                    date: "Sep 2023 – Jan 2024",
-                    type: "Freelance · Remote",
-                    skills: ["Node.js", "MongoDB", "Razorpay", "Scalability"],
-                    description: "Architected an end-to-end e-commerce platform with Razorpay payment integration, real-time shipping rate APIs, and admin inventory dashboard with SKU tracking. Engineered horizontal scalability via load balancing, query optimization, and DB indexing."
-                },
-                {
-                    company: "Felicita Films",
-                    role: "Senior Web Developer",
-                    date: "Mar 2023 – Dec 2023",
-                    type: "Internship · Remote",
-                    skills: ["Python", "E-Commerce", "Performance"],
-                    description: "Led deployment and scaling of production systems. Improved app performance by 25% through component optimization and lazy loading."
-                },
-                {
-                    company: "aosp-devs",
-                    role: "Android / Linux Kernel Engineer",
-                    date: "Apr 2018 – Jan 2023",
-                    type: "Open Source · Lucknow",
-                    skills: ["Linux Kernel", "Android Framework", "AOSP"],
-                    description: "Top SM6225 (Snapdragon 695) kernel contributor. Built custom Android ROMs for OnePlus 9RT, Redmi Note 7, and Redmi Note 11. Deep expertise in Linux kernel internals and Android framework."
-                }
-            ];
-
-            const projects = [
-                {
-                    title: "PRAMAAN",
-                    subtitle: "LLM Financial Forensics Engine",
-                    tags: ["FastAPI", "React 19", "Llama-3", "Lightning AI", "SQLAlchemy"],
-                    description: "AI forensic accounting platform cross-referencing management narratives against statutory filings to detect ghost receivables and EBITDA inflation. Fine-tuned Llama-3 on a domain-specific synthetic dataset; deployed via Ollama on Lightning AI (T4 GPU) with FastAPI + SQLAlchemy backend.",
-                    accentColor: "#EBFF00",
-                    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=450&fit=crop&auto=format",
-                    github: "https://github.com/Water-Plane/WaterPlane_PRAMAAN",
-                    badge: "IIT KANPUR FINALIST",
-                    stat: "T4 GPU · Llama-3 Fine-tuned"
-                },
-                {
-                    title: "Vaayu Darshak",
-                    subtitle: "Hyperlocal Air Quality Forecaster",
-                    tags: ["Flutter", "Python", "CNN+LSTM+ARIMA", "ISRO EOS-6", "Supabase"],
-                    description: "Hybrid CNN-LSTM-ARIMA ensemble on ISRO EOS-6 satellite imagery with Dung Beetle Optimizer for dynamic model fusion — outperformed regional benchmarks by 15–20%. Cross-platform Flutter client with Riverpod, offline SQLite, and RESTful ML inferences in under 3 seconds.",
-                    accentColor: "#FF00FF",
-                    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=450&fit=crop&auto=format",
-                    github: "https://github.com/iamharshit188/isro_hackathon-bah2025",
-                    badge: "ISRO BAH2025",
-                    stat: "+15–20% vs Regional Benchmark"
-                },
-                {
-                    title: "AeroGuard",
-                    subtitle: "Autonomous UAS Tracking Pipeline",
-                    tags: ["Python", "YOLOv8", "OpenCV", "NumPy", "Edge AI"],
-                    description: "Real-time YOLOv8 + OpenCV pipeline detecting and tracking unmanned aerial systems in dynamic video feeds. Custom NumPy telemetry parser for spatial trajectory extraction, optimized for low-latency edge deployment.",
-                    accentColor: "#00FFFF",
-                    image: "https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=800&h=450&fit=crop&auto=format",
-                    github: "https://github.com/iamharshit188",
-                    badge: "EDGE AI · 2026",
-                    stat: "<50ms Inference Latency"
-                }
-            ];
-
-            const achievements = [
-                { title: "1st Place — Celesta Hackathon", org: "IIT Patna", desc: "Built PsiFur AI: agentic NL-to-physics-simulation pipeline. Winner among 50+ teams." },
-                { title: "Winner — Samsung Innovation Hackathon", org: "BBD University", desc: "AI-driven agricultural advancement web application." },
-                { title: "Finalist — NFRA Finance Hackathon", org: "IIT Kanpur", desc: "PRAMAAN: LLM-based forensic accounting engine for statutory anomaly detection." },
-                { title: "Qualifier — Google The Big Code", org: "Google India", desc: "Qualified for India's prestigious competitive programming challenge, Mar. 2026." },
-                { title: "2nd / 100+ — TIET National Contest", org: "Thapar Institute", desc: "Top 2% finish in national competitive programming competition." },
-                { title: "Top Kernel Contributor — SM6225", org: "Open Source", desc: "AOSP/Xiaomi spes kernel contributor. Built Android ROMs for 3 device families since age 14." }
-            ];
-
-            return (
-                <div className="min-h-screen font-sans overflow-x-hidden" style={{background:'var(--bg)', color:'var(--fg)', transition:'background 0.3s, color 0.3s'}}>
-
-                    {/* Film grain noise */}
-                    <div className="noise-overlay"/>
-
-                    {/* Intro Loader */}
-                    {!loaded && <IntroLoader onComplete={() => setLoaded(true)}/>}
-
-                    {/* Easter egg overlays */}
-                    {konamiMode && <KernelModeOverlay onClose={() => setKonamiMode(false)}/>}
-                    {showTerminal && <SecretTerminal onClose={() => setShowTerminal(false)}/>}
-                    {showExplore && <ExploreModal onClose={() => setShowExplore(false)}/>}
-
-                    {/* Logo toast */}
-                    {showLogoToast && (
-                        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-[300] bg-[#FF00FF] text-white font-mono font-bold text-sm px-5 py-3 border-[3px] border-white shadow-[4px_4px_0px_0px_#000] animate-fadeIn whitespace-nowrap">
-                            🎮 You found it. Now try the Konami code.
-                        </div>
-                    )}
-
-                    {/* ── NAVBAR ─────────────────────────────────────────────── */}
-                    <nav className="fixed top-0 w-full z-50 nav-blur px-6 py-4 md:px-10"
-                         style={{background:'var(--bg-nav)', borderBottom:'1px solid var(--border)', transition:'background 0.3s'}}>
-                        <div className="max-w-7xl mx-auto flex justify-between items-center">
-                            <button onClick={handleLogoClick}
-                                className={`text-xl md:text-2xl font-display uppercase tracking-tighter bg-transparent border-none p-0 ${logoGlitch ? 'animate-glitch' : ''}`}
-                                style={{color:'var(--fg)'}}>
-                                HT<span style={{color:'#EBFF00'}}>.</span>DEV
-                            </button>
-                            <div className="flex items-center gap-8">
-                                <div className="hidden md:flex gap-8 font-mono font-bold text-xs tracking-widest">
-                                    {['Home','Projects','Experience','Contact'].map(item => (
-                                        <button key={item} onClick={() => scrollToSection(item.toLowerCase())}
-                                            className="hover-ul uppercase nav-link bg-transparent border-none">
-                                            {item}
-                                        </button>
-                                    ))}
-                                    <a href="services.html" className="hover-ul uppercase nav-link">Services</a>
-                                </div>
-                                <button onClick={() => setIsDark(!isDark)}
-                                    className="p-2 border hover:bg-[var(--fg8)] transition-colors"
-                                    style={{borderColor:'var(--border)', color:'var(--fg)'}}
-                                    aria-label="Toggle theme">
-                                    {isDark ? <Sun size={18}/> : <Moon size={18}/>}
-                                </button>
-                                <button className="md:hidden border p-1.5 transition-colors"
-                                    style={{borderColor:'var(--border)', color:'var(--fg)'}}
-                                    onClick={() => setIsMenuOpen(!isMenuOpen)}>
-                                    <ChevronDown size={20}/>
-                                </button>
-                            </div>
-                        </div>
-                        {isMenuOpen && (
-                            <div className="md:hidden absolute top-full left-0 w-full border-b p-4 flex flex-col gap-4"
-                                 style={{background:'var(--bg)', borderColor:'var(--border)'}}>
-                                {['Home','Projects','Experience','Contact'].map(item => (
-                                    <button key={item} onClick={() => scrollToSection(item.toLowerCase())}
-                                        className="text-left font-mono font-bold uppercase p-3 transition-all"
-                                        style={{color:'var(--fg50)'}}>
-                                        {item}
-                                    </button>
-                                ))}
-                                <a href="services.html" className="text-left font-mono font-bold uppercase p-3" style={{color:'var(--fg50)'}}>Services</a>
-                            </div>
-                        )}
-                    </nav>
-
-                    {/* ── HERO ───────────────────────────────────────────────── */}
-                    <section id="home" className="relative min-h-screen flex flex-col justify-center overflow-hidden">
-                        <div className="absolute inset-0 hero-glow pointer-events-none"/>
-                        <div className="absolute inset-0 pointer-events-none"
-                             style={{backgroundImage:'linear-gradient(to right,var(--grid-line) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px)',backgroundSize:'80px 80px'}}/>
-
-                        <div className="relative z-10 px-6 md:px-10 pt-32 pb-8 max-w-7xl mx-auto w-full">
-
-                            <div className="inline-flex items-center gap-2 mb-10 font-mono section-label border px-3 py-2"
-                                 style={{borderColor:'var(--border)', color:'var(--fg40)'}}>
-                                <span className="w-2 h-2 rounded-full bg-[#EBFF00] animate-pulse"/>
-                                Available for Work
-                            </div>
-
-                            <div style={{overflow:'hidden'}} className="mb-1">
-                                <AnimatedText
-                                    key={`harshit-${loaded}`}
-                                    text="HARSHIT"
-                                    className="font-display leading-[0.88] uppercase"
-                                    style={{fontSize:'clamp(4rem,17vw,16rem)', color:'var(--fg)'}}
-                                    charDelay={0.05}
-                                    startDelay={0.1}
-                                />
-                            </div>
-
-                            <div style={{overflow:'hidden', marginBottom:'2rem'}}>
-                                <div className="font-display leading-[0.88] uppercase"
-                                     style={{fontSize:'clamp(4rem,17vw,16rem)', WebkitTextStroke:`2px var(--fg70)`, color:'transparent'}}>
-                                    {'TIWARI'.split('').map((ch, i) => (
-                                        <span key={`tiwari-${loaded}-${i}`} style={{display:'inline-block', animation:`charSlideUp 0.75s cubic-bezier(0.16,1,0.3,1) ${0.45 + i * 0.05}s both`}}>{ch}</span>
-                                    ))}
-                                </div>
-                            </div>
-
-                            <div className="flex items-center gap-3 mb-8 font-mono text-sm md:text-base border-l-4 border-[#EBFF00] pl-5">
-                                <span style={{color:'#EBFF00'}}>→</span>
-                                <span className="animate-fadeIn" key={typewriterIdx} style={{color:'var(--fg50)'}}>{typewriterTexts[typewriterIdx]}</span>
-                                <span className="inline-block w-[2px] h-4 bg-[#EBFF00] cursor-blink"/>
-                            </div>
-
-                            <p className="font-mono text-base md:text-lg max-w-xl mb-10 leading-relaxed reveal" style={{color:'var(--fg50)'}}>
-                                Full-Stack Developer, AI Engineer, and Open Source Contributor.
-                                Building at the intersection of{' '}
-                                <span style={{color:'#EBFF00'}} className="font-bold">LLMs</span>,{' '}
-                                <span style={{color:'#FF00FF'}} className="font-bold">satellite data</span>, and{' '}
-                                <span style={{color:'#00FFFF'}} className="font-bold">Linux kernels</span>.
-                            </p>
-
-                            <div className="flex flex-wrap gap-4 mb-16 reveal reveal-delay-2">
-                                <MagBtn onClick={() => scrollToSection('projects')}
-                                    className="font-display text-lg uppercase border-[3px] px-8 py-4 text-black flex items-center gap-2"
-                                    style={{background:'#EBFF00', borderColor:'#EBFF00', boxShadow:'6px 6px 0px rgba(255,0,255,0.5)'}}>
-                                    View Work <ArrowRight size={20}/>
-                                </MagBtn>
-                                <MagBtn href="https://github.com/iamharshit188" target="_blank" rel="noreferrer"
-                                    className="font-mono font-bold text-sm uppercase border-[3px] px-8 py-4 flex items-center gap-2 transition-colors"
-                                    style={{borderColor:'var(--border2)', color:'var(--fg)'}}>
-                                    <Github size={18}/> GitHub
-                                </MagBtn>
-                                <MagBtn href="https://linkedin.com/in/iamharshit188" target="_blank" rel="noreferrer"
-                                    className="font-mono font-bold text-sm uppercase border-[3px] px-8 py-4 flex items-center gap-2 transition-colors"
-                                    style={{borderColor:'var(--border2)', color:'var(--fg)'}}>
-                                    <Linkedin size={18}/> LinkedIn
-                                </MagBtn>
-                            </div>
-
-                            <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-widest" style={{color:'var(--fg25)'}}>
-                                <div className="w-px h-10" style={{background:'linear-gradient(to bottom, transparent, #EBFF00)'}}/>
-                                Scroll
-                            </div>
-                        </div>
-
-                        <div className="absolute bottom-8 right-6 md:right-10 font-mono border px-2 py-1 flex items-center gap-1.5"
-                             style={{fontSize:'9px',letterSpacing:'0.15em', borderColor:'var(--border)', color:'var(--fg20)'}}>
-                            <span className="w-1.5 h-1.5 bg-[#EBFF00] rounded-full"/> BUILT WITH CLAUDE CODE
-                        </div>
-
-                        {/* Marquee — always neon yellow */}
-                        <div className="border-t border-b border-[#EBFF00] bg-[#EBFF00] py-4 overflow-hidden">
-                            <div className="whitespace-nowrap animate-marquee font-display text-2xl md:text-4xl uppercase tracking-widest text-black flex gap-12">
-                                <span>Open Source</span><span>•</span><span>Full Stack</span><span>•</span>
-                                <span>LLM Engineering</span><span>•</span><span>Linux Kernel</span><span>•</span>
-                                <span>Edge AI</span><span>•</span><span>Agentic Pipelines</span><span>•</span>
-                                <span>Open Source</span><span>•</span><span>Full Stack</span><span>•</span>
-                                <span>LLM Engineering</span><span>•</span><span>Linux Kernel</span><span>•</span>
-                                <span>Edge AI</span><span>•</span><span>Agentic Pipelines</span>
-                            </div>
-                        </div>
-                    </section>
-
-                    {/* ── STATS STRIP ────────────────────────────────────────── */}
-                    <section style={{borderBottom:'1px solid var(--border)'}}>
-                        <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4"
-                             style={{borderLeft:'1px solid var(--border)'}}>
-                            {[
-                                { num: 6, suffix: '+', label: 'Production Shipped' },
-                                { num: 2, suffix: '×', label: 'IIT Hackathon Winner' },
-                                { num: 50, suffix: 'K+', label: 'Lines Kernel Code' },
-                                { num: 7, suffix: '+', label: 'Years Building' },
-                            ].map(({ num, suffix, label }) => (
-                                <div key={label} className="p-8 md:p-12 text-center reveal"
-                                     style={{borderRight:'1px solid var(--border)', borderTop:'1px solid var(--border)'}}>
-                                    <div className="font-display text-5xl md:text-6xl mb-2 stat-num" style={{color:'#EBFF00'}}>
-                                        <AnimCounter target={num} suffix={suffix}/>
-                                    </div>
-                                    <div className="font-mono uppercase tracking-widest" style={{fontSize:'10px', color:'var(--fg30)'}}>
-                                        {label}
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </section>
-
-                    {/* ── SKILLS ─────────────────────────────────────────────── */}
-                    <section className="py-24 px-6 md:px-10 max-w-7xl mx-auto">
-                        <div className="reveal mb-16">
-                            <span className="font-mono section-label mb-3 block" style={{color:'#FF00FF'}}>002 — Capabilities</span>
-                            <h2 className="font-display text-5xl md:text-7xl uppercase leading-none flex items-center gap-5" style={{color:'var(--fg)'}}>
-                                <Terminal size={52} style={{color:'#FF00FF'}}/> Technical<br/>Expertise
-                            </h2>
-                        </div>
-                        <div className="space-y-8">
-                            {Object.entries(skills).map(([category, items], ci) => (
-                                <div key={category} className="reveal" style={{transitionDelay:`${ci*0.07}s`}}>
-                                    <div className="flex items-center gap-6 mb-4">
-                                        <span className="font-mono uppercase tracking-widest flex-shrink-0 w-28 section-label" style={{color:'var(--fg25)'}}>
-                                            {category}
-                                        </span>
-                                        <div className="flex-1 h-px" style={{background:'var(--border)'}}/>
-                                    </div>
-                                    <div className="flex flex-wrap gap-3 pl-0 md:pl-36">
-                                        {items.map(skill => (
-                                            <span key={skill} className="skill-tag font-mono font-bold text-sm border-[2px] px-4 py-2">
-                                                {skill}
-                                            </span>
-                                        ))}
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </section>
-
-                    {/* ── PROJECTS ───────────────────────────────────────────── */}
-                    <section id="projects" className="pb-0">
-                        <div className="px-6 md:px-10 max-w-7xl mx-auto pt-10 mb-12 reveal">
-                            <span className="font-mono section-label mb-3 block" style={{color:'#EBFF00'}}>003 — Selected Works</span>
-                            <div className="flex justify-between items-end">
-                                <h2 className="font-display text-5xl md:text-7xl uppercase leading-none" style={{color:'var(--fg)'}}>
-                                    Selected<br/>Works
-                                </h2>
-                                <Code size={44} strokeWidth={2} style={{color:'var(--fg10)'}}/>
-                            </div>
-                        </div>
-
-                        <div>
-                            {projects.map((project, index) => (
-                                <div key={index} className="relative overflow-hidden group"
-                                     style={{borderTop:`1px solid var(--border)`}}
-                                     onMouseEnter={e => e.currentTarget.style.borderTopColor = project.accentColor}
-                                     onMouseLeave={e => e.currentTarget.style.borderTopColor = 'var(--border)'}>
-                                    <div className="absolute right-0 top-1/2 -translate-y-1/2 font-display bg-proj-num select-none pointer-events-none hidden lg:block"
-                                         style={{fontSize:'22vw', lineHeight:1}}>
-                                        0{index + 1}
-                                    </div>
-
-                                    <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2">
-                                        <div className="p-8 md:p-14 flex flex-col justify-center reveal" style={{transitionDelay:`${index*0.08}s`}}>
-                                            <div className="flex items-center gap-3 mb-5">
-                                                <span className="font-mono text-xs uppercase tracking-widest" style={{color:'#FF00FF'}}>0{index+1}</span>
-                                                <span className="w-8 h-px" style={{background:'#FF00FF'}}/>
-                                                <span className="font-mono text-xs uppercase tracking-widest border px-2 py-0.5" style={{borderColor:'var(--border)', color:'var(--fg40)'}}>
-                                                    {project.badge}
-                                                </span>
-                                            </div>
-
-                                            <h3 className="font-display leading-none uppercase mb-1 transition-colors duration-300"
-                                                style={{fontSize:'clamp(2.5rem,6vw,5rem)', color:'var(--fg)'}}
-                                                onMouseEnter={e => e.target.style.color = project.accentColor}
-                                                onMouseLeave={e => e.target.style.color = 'var(--fg)'}>
-                                                {project.title}
-                                            </h3>
-                                            <p className="font-mono text-sm mb-5 font-bold" style={{color: project.accentColor}}>{project.subtitle}</p>
-
-                                            <div className="flex flex-wrap gap-2 mb-5">
-                                                {project.tags.map(tag => (
-                                                    <span key={tag} className="font-mono text-xs border px-2 py-0.5 uppercase"
-                                                          style={{borderColor:'var(--border)', color:'var(--fg35)'}}>
-                                                        {tag}
-                                                    </span>
-                                                ))}
-                                            </div>
-
-                                            <p className="font-mono text-sm mb-6 leading-relaxed max-w-md border-l-4 pl-4"
-                                               style={{borderColor: project.accentColor + '60', color:'var(--fg50)'}}>
-                                                {project.description}
-                                            </p>
-
-                                            <div className="inline-flex items-center gap-2 mb-8 font-mono text-xs font-bold uppercase self-start px-3 py-1.5 text-black"
-                                                 style={{background: project.accentColor}}>
-                                                <span className="w-1.5 h-1.5 rounded-full bg-black"/>
-                                                {project.stat}
-                                            </div>
-
-                                            <div className="flex gap-4 flex-wrap">
-                                                <MagBtn href={project.github} target="_blank" rel="noreferrer"
-                                                    className="flex items-center gap-2 font-mono font-bold text-sm uppercase border-[3px] text-black px-5 py-3"
-                                                    style={{background: project.accentColor, borderColor: project.accentColor, boxShadow:`4px 4px 0px rgba(255,0,255,0.4)`}}>
-                                                    <Github size={16}/> View Code
-                                                </MagBtn>
-                                                <MagBtn href={project.github} target="_blank" rel="noreferrer"
-                                                    className="flex items-center gap-2 font-mono font-bold text-sm uppercase border-[3px] px-5 py-3 transition-colors"
-                                                    style={{borderColor:'var(--border2)', color:'var(--fg)'}}>
-                                                    <ExternalLink size={15}/> Details
-                                                </MagBtn>
-                                            </div>
-                                        </div>
-
-                                        <div className="project-img-wrap relative overflow-hidden min-h-[280px] md:min-h-[420px] transition-all"
-                                             style={{borderLeft:`1px solid var(--border)`}}
-                                             onMouseEnter={e => e.currentTarget.style.borderLeftColor = project.accentColor}
-                                             onMouseLeave={e => e.currentTarget.style.borderLeftColor = 'var(--border)'}>
-                                            <img src={project.image} alt={project.title}
-                                                 className="w-full h-full object-cover absolute inset-0"/>
-                                            <div className="absolute inset-0 bg-black/50 group-hover:bg-black/20 transition-colors duration-500"/>
-                                            <div className="absolute inset-0 opacity-0 group-hover:opacity-15 transition-opacity duration-500"
-                                                 style={{background: project.accentColor}}/>
-                                        </div>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-
-                        {/* Explore More */}
-                        <div className="p-10 md:p-16 text-center relative overflow-hidden"
-                             style={{borderTop:`1px solid var(--border)`, background:'var(--bg2)'}}>
-                            <div className="absolute inset-0 pointer-events-none"
-                                 style={{backgroundImage:'linear-gradient(to right,var(--grid-line) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px)',backgroundSize:'40px 40px'}}/>
-                            <div className="relative z-10 reveal">
-                                <div className="inline-block bg-[#FF00FF] border-[3px] border-white/20 px-4 py-1 font-mono font-bold text-sm text-white uppercase mb-6 transform rotate-1">
-                                    79 REPOS & COUNTING
-                                </div>
-                                <h3 className="font-display text-5xl md:text-7xl uppercase mb-4 leading-none" style={{color:'var(--fg)'}}>
-                                    There's More.<br/>
-                                    <span style={{color:'#EBFF00'}}>A lot more.</span>
-                                </h3>
-                                <p className="font-mono text-base mb-10 max-w-md mx-auto" style={{color:'var(--fg35)'}}>
-                                    From Linux kernel trees to LLMs from scratch — explore every project I've shipped on GitHub.
-                                </p>
-                                <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                                    <MagBtn onClick={() => setShowExplore(true)}
-                                        className="flex items-center gap-3 font-display text-xl uppercase border-[3px] px-8 py-4 text-black"
-                                        style={{background:'#EBFF00', borderColor:'#EBFF00', boxShadow:'6px 6px 0px rgba(255,0,255,0.5)'}}>
-                                        <Layers size={22}/> Explore All Projects
-                                    </MagBtn>
-                                    <MagBtn href="https://github.com/iamharshit188" target="_blank" rel="noreferrer"
-                                        className="flex items-center gap-2 font-mono font-bold text-sm uppercase border-[3px] px-6 py-4 transition-colors"
-                                        style={{borderColor:'var(--border2)', color:'var(--fg)'}}>
-                                        <Github size={18}/> Open GitHub Profile
-                                    </MagBtn>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    {/* ── EXPERIENCE & ACHIEVEMENTS ──────────────────────────── */}
-                    <section id="experience" className="py-24 px-6 md:px-10 max-w-7xl mx-auto">
-                        <div className="reveal mb-16">
-                            <span className="font-mono section-label mb-3 block" style={{color:'#00FFFF'}}>004 — Journey</span>
-                            <h2 className="font-display text-5xl md:text-7xl uppercase leading-none" style={{color:'var(--fg)'}}>
-                                Experience &<br/>Hackathons
-                            </h2>
-                        </div>
-
-                        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
-                            {/* Timeline */}
-                            <div className="lg:col-span-3">
-                                <div className="space-y-0 ml-2" style={{borderLeft:`1px solid var(--border)`}}>
-                                    {experience.map((job, idx) => (
-                                        <div key={idx} className="relative pl-8 pb-10 last:pb-0 reveal" style={{transitionDelay:`${idx*0.07}s`}}>
-                                            <div className="absolute -left-[10px] top-1 w-5 h-5 bg-[#FF00FF] border-[3px] border-[#0A0A0A] pulse-dot flex-shrink-0"/>
-                                            <div className="border transition-all duration-300 group"
-                                                 style={{borderColor:'var(--border)', background:'var(--bg-card)'}}
-                                                 onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--border2)'}
-                                                 onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--border)'}>
-                                                <div className="px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 transition-colors border-b"
-                                                     style={{background:'var(--fg5)', borderColor:'var(--fg5)'}}>
-                                                    <h4 className="font-display text-base md:text-lg uppercase leading-none" style={{color:'var(--fg)'}}>{job.role}</h4>
-                                                    <span className="font-mono text-xs font-bold uppercase" style={{color:'#EBFF00'}}>{job.type}</span>
-                                                </div>
-                                                <div className="p-4">
-                                                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-3">
-                                                        <span className="font-mono font-bold text-sm" style={{color:'#FF00FF'}}>@ {job.company}</span>
-                                                        <span className="font-mono text-xs border px-2 py-0.5" style={{color:'var(--fg25)', borderColor:'var(--border)'}}>
-                                                            {job.date}
-                                                        </span>
-                                                    </div>
-                                                    <p className="font-mono text-xs md:text-sm leading-relaxed mb-3" style={{color:'var(--fg45)'}}>
-                                                        {job.description}
-                                                    </p>
-                                                    <div className="flex flex-wrap gap-2">
-                                                        {job.skills.map(s => (
-                                                            <span key={s} className="font-mono text-xs font-bold border px-2 py-0.5 uppercase"
-                                                                  style={{borderColor:'rgba(235,255,0,0.4)', background:'rgba(235,255,0,0.08)', color:'#EBFF00'}}>
-                                                                {s}
-                                                            </span>
-                                                        ))}
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-
-                            {/* Achievements */}
-                            <div className="lg:col-span-2">
-                                <h3 className="font-display text-2xl uppercase mb-8 pb-4" style={{color:'var(--fg)', borderBottom:`1px solid var(--border)`}}>
-                                    Hackathons & Awards
-                                </h3>
-                                <div className="space-y-4">
-                                    {achievements.map((award, idx) => (
-                                        <div key={idx} className="border p-4 transition-all duration-300 reveal"
-                                             style={{borderColor:'var(--border)', background:'var(--bg-card2)', transitionDelay:`${idx*0.06}s`}}
-                                             onMouseEnter={e => { e.currentTarget.style.borderColor = '#EBFF00'; e.currentTarget.style.background = 'var(--bg-hover)'; }}
-                                             onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--border)'; e.currentTarget.style.background = 'var(--bg-card2)'; }}>
-                                            <div className="flex justify-between items-start mb-2">
-                                                <h4 className="font-display text-base uppercase leading-tight w-3/4" style={{color:'var(--fg)'}}>
-                                                    {award.title}
-                                                </h4>
-                                                <Award size={20} style={{color:'#EBFF00'}}/>
-                                            </div>
-                                            <div className="font-mono text-xs font-bold mb-2 uppercase bg-[#EBFF00] text-black inline-block px-2 py-0.5">
-                                                {award.org}
-                                            </div>
-                                            <p className="font-mono text-xs" style={{color:'var(--fg40)'}}>{award.desc}</p>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    {/* ── CONTACT — always yellow ─────────────────────────────── */}
-                    <section id="contact" className="py-24 px-6 md:px-10 bg-[#EBFF00]"
-                             style={{borderTop:'3px solid #0A0A0A'}}>
-                        <div className="max-w-4xl mx-auto text-center">
-                            <span className="font-mono section-label mb-6 block text-black/40">005 — Get In Touch</span>
-                            <h2 className="font-display text-6xl md:text-8xl uppercase mb-8 text-black leading-none contact-shadow">
-                                Let's Build<br/>Something Crazy
-                            </h2>
-                            <p className="font-mono text-base md:text-lg font-bold mb-12 bg-black text-[#EBFF00] inline-block px-4 py-2 border-[3px] border-black"
-                               style={{boxShadow:'4px 4px 0px rgba(0,0,0,0.2)'}}>
-                                Open for freelance projects and full-time roles.
-                            </p>
-                            <div className="flex flex-col md:flex-row justify-center gap-6">
-                                <MagBtn href="mailto:iamharshit188@gmail.com"
-                                    className="bg-black border-[3px] border-black px-8 py-5 flex items-center justify-center gap-3 font-display text-xl uppercase text-white"
-                                    style={{boxShadow:'8px 8px 0px rgba(0,0,0,0.2)'}}>
-                                    <Mail size={22}/> Say Hello
-                                </MagBtn>
-                                <MagBtn href="https://linkedin.com/in/iamharshit188" target="_blank" rel="noreferrer"
-                                    className="bg-white border-[3px] border-black px-8 py-5 flex items-center justify-center gap-3 font-display text-xl uppercase text-black"
-                                    style={{boxShadow:'8px 8px 0px rgba(0,0,0,0.2)'}}>
-                                    <Linkedin size={22}/> Connect
-                                </MagBtn>
-                            </div>
-                        </div>
-                    </section>
-
-                    {/* ── FOOTER — always dark ─────────────────────────────────── */}
-                    <footer className="bg-black text-white py-8 px-6" style={{borderTop:'1px solid rgba(255,255,255,0.1)'}}>
-                        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-                            <div className="font-mono text-xs text-white/25">© 2026 HARSHIT TIWARI. ALL RIGHTS RESERVED.</div>
-                            <div className="font-mono text-white/10 text-center" style={{fontSize:'9px',letterSpacing:'0.15em'}}>
-                                [ press ` for terminal · ↑↑↓↓←→←→BA for kernel mode ]
-                            </div>
-                            <div className="font-mono text-xs text-white/25 flex gap-4 items-center">
-                                <span>Lucknow, UP</span>
-                                <span style={{color:'#EBFF00'}}>·</span>
-                                <a href="https://github.com/iamharshit188" target="_blank" rel="noreferrer"
-                                   className="hover:text-[#EBFF00] flex items-center gap-1 transition-colors">
-                                    <Github size={13}/> iamharshit188
-                                </a>
-                            </div>
-                        </div>
-                    </footer>
-                </div>
-            );
-        };
-
-        const root = ReactDOM.createRoot(document.getElementById('root'));
-        root.render(<NeoPortfolio />);
-    </script>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main"><div class="in">
+<a class="me" href="#home">Harshit Tiwari</a>
+<a class="l" href="#projects">Projects</a><a class="l" href="#experience">Experience</a><a class="l" href="services.html">Services</a><a class="l" href="#contact">Contact</a>
+<button id="theme" aria-label="Switch between light and dark"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+</div></nav>
+
+<main id="main">
+<header class="hero" id="home">
+<div class="say">
+<h1>I try things, break them, then build them again</h1>
+<p>I'm Harshit, a final-year CSE student in Lucknow. Most of what I know about machine learning, web apps and Android kernels came from something not working the first time.</p>
+<div class="go">
+<a class="btn on" href="#projects">See the projects</a>
+<a class="btn" href="https://github.com/iamharshit188"><svg viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>GitHub</a>
+</div>
+</div>
+<svg class="bench" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMin slice" role="img" aria-label="A workbench seen from above: an opened phone, a laptop showing a failed build and then a working one, and a satellite photo half covered by cloud">
+<defs>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="var(--matline)" stroke-width="1.5"/></pattern>
+<linearGradient id="glass" x2="0" y2="1"><stop stop-color="#1b2a63"/><stop offset="1" stop-color="#0d1633"/></linearGradient>
+<clipPath id="tile"><rect width="230" height="230"/></clipPath>
+</defs>
+<rect width="1200" height="420" fill="url(#grid)"/>
+<!-- laptop -->
+<path d="M376 60h470l22 360H400z" fill="#122c84"/>
+<rect x="362" y="40" width="476" height="296" rx="16" fill="#c9d5f7"/><rect x="376" y="54" width="448" height="268" rx="6" fill="url(#glass)"/>
+<path d="M330 336h540l34 84H296z" fill="#e6ecff"/><path d="M330 336h540l4 10H326z" fill="#9db1ea"/>
+<g fill="#b5c5f3"><path d="M372 358h456l5 14H367zM364 380h472l5 14H359zM356 402h488l6 14H350z"/></g>
+<g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="18" fill="#e3eaff">
+<text x="402" y="96">$ make kernel</text><text x="402" y="126" fill="#ff8f75">error: does not boot</text>
+<text x="402" y="166">$ read the logs</text><text x="402" y="196" fill="#ffd145">firmware mismatch</text>
+<text x="402" y="236">$ make kernel</text><text x="402" y="266" fill="#a9e3ff">ok: it boots</text></g><rect x="402" y="284" width="11" height="20" fill="#ffd145"/>
+<!-- opened phone -->
+<g transform="translate(92 54) rotate(-7)"><rect x="12" y="14" width="168" height="322" rx="24" fill="#122c84"/><rect width="168" height="322" rx="24" fill="#0d1633"/><rect x="9" y="9" width="150" height="304" rx="17" fill="#2c3b78"/>
+<rect x="22" y="24" width="124" height="88" rx="8" fill="#1f8a86"/><rect x="34" y="36" width="44" height="44" rx="4" fill="#0d1633"/><rect x="42" y="44" width="28" height="28" fill="#4a5a9a"/><g fill="#ffd145"><path d="M90 38h16v7H90zM90 52h16v7H90zM90 66h16v7H90zM116 38h18v35h-18zM34 90h60v8H34z"/></g>
+<rect x="22" y="124" width="82" height="150" rx="8" fill="#f4f6ff"/><path d="M22 124h82v26H22z" fill="#ff6b4a"/><path d="M66 172 46 208h15l-5 32 24-40H65z" fill="#0d1633"/>
+<path d="M116 124h30v66h-30z" fill="#1f8a86"/><circle cx="131" cy="222" r="15" fill="#b5c5f3"/><circle cx="131" cy="222" r="7" fill="#0d1633"/><path d="M104 112v12M118 190v20" stroke="#ff6b4a" stroke-width="7"/><rect x="50" y="288" width="68" height="10" rx="5" fill="#0d1633"/></g>
+<!-- screwdriver + screws -->
+<g transform="translate(306 196) rotate(14)"><rect x="-9" y="6" width="26" height="96" rx="11" fill="#122c84"/><rect x="-13" width="26" height="96" rx="11" fill="#ffd145"/><path d="M-5 10v74M5 10v74" stroke="#d9a51a" stroke-width="3"/><path d="M-4 96h8v78l-4 8-4-8z" fill="#c9d5f7"/></g>
+<g fill="#c9d5f7"><circle cx="300" cy="84" r="9"/><circle cx="326" cy="116" r="9"/><circle cx="290" cy="138" r="9"/></g><path d="M295 84h10M326 111v10M286 134l8 8" stroke="#122c84" stroke-width="3"/>
+<!-- satellite print -->
+<g transform="translate(910 62) rotate(5)"><path d="M10 12h258v282H10z" fill="#122c84"/><path d="M0 0h258v282H0z" fill="#fff"/><g transform="translate(14 14)" clip-path="url(#tile)"><rect width="230" height="230" fill="#e8c98a"/><path d="M0 0h96l-12 72L0 88z" fill="#5d9c59"/><path d="M96 0h134v58L84 72z" fill="#8fbd6a"/><path d="M0 150l70-22 26 102H0z" fill="#c98f55"/><path d="M150 130l80-20v120h-96z" fill="#5d9c59"/><path d="M-10 118C50 88 82 142 132 104S196 76 240 92" fill="none" stroke="#2f7fd0" stroke-width="20"/><path d="M118 0l22 230" stroke="#fff6dc" stroke-width="5"/>
+<g class="drift"><path d="M112 190a30 30 0 0 1 6-59 42 42 0 0 1 78-12 36 36 0 0 1 48 34 24 24 0 0 1-6 37z" fill="#5d7bb5"/><path d="M104 180a30 30 0 0 1 6-59 42 42 0 0 1 78-12 36 36 0 0 1 48 34 24 24 0 0 1-6 37z" fill="#fff"/></g></g><path d="M18 256h110M18 268h64" stroke="#9db1ea" stroke-width="5"/><path d="M92-14h74v30H92z" fill="#ffd145"/></g>
+</svg>
+</header>
+
+<section class="band"><div class="in">
+<div class="head"><h2>How it usually goes</h2><p>Three times something went wrong and I came out knowing more than I went in with.</p></div>
+<ul class="loop">
+<li><h3>The training run that was slow for a reason I had to go find</h3>
+<div><svg aria-hidden="true" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#1f49c6"/><path d="M13 9l12 8-12 8z" fill="#fff"/></svg><p><b>Tried</b> Training an 18.9M-parameter network on 26,000+ satellite patch pairs with a single T4 GPU.</p></div>
+<div><svg aria-hidden="true" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#ff6b4a"/><path d="M19 5l-8 14h6l-3 10 9-14h-6z" fill="#0d1633"/></svg><p><b>Broke</b> Training crawled. Profiling showed the GPU was fine. It was waiting on storage.</p></div>
+<div><svg aria-hidden="true" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#ffd145"/><path d="M9 18l6 6 11-13" fill="none" stroke="#0d1633" stroke-width="4"/></svg><p><b>Built</b> Moved from Colab to Lightning AI and kept training. Now I profile first and guess later.</p></div></li>
+<li><h3>The phones that would not boot</h3>
+<div><svg aria-hidden="true" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#1f49c6"/><path d="M13 9l12 8-12 8z" fill="#fff"/></svg><p><b>Tried</b> Building custom kernels and ROMs for Android phones.</p></div>
+<div><svg aria-hidden="true" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#ff6b4a"/><path d="M19 5l-8 14h6l-3 10 9-14h-6z" fill="#0d1633"/></svg><p><b>Broke</b> Bootloops from mismatched firmware, and failures down at the partition level.</p></div>
+<div><svg aria-hidden="true" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#ffd145"/><path d="M9 18l6 6 11-13" fill="none" stroke="#0d1633" stroke-width="4"/></svg><p><b>Built</b> A habit of reading logs properly, and patches for the SM6225 kernel tree, including one for thermal throttling under sustained load.</p></div></li>
+<li><h3>The model that had to admit it was guessing</h3>
+<div><svg aria-hidden="true" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#1f49c6"/><path d="M13 9l12 8-12 8z" fill="#fff"/></svg><p><b>Tried</b> Filling in the ground hidden under clouds in satellite images.</p></div>
+<div><svg aria-hidden="true" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#ff6b4a"/><path d="M19 5l-8 14h6l-3 10 9-14h-6z" fill="#0d1633"/></svg><p><b>Broke</b> My trust in nice-looking output. A filled-in pixel is still a guess, even when it looks right.</p></div>
+<div><svg aria-hidden="true" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#ffd145"/><path d="M9 18l6 6 11-13" fill="none" stroke="#0d1633" stroke-width="4"/></svg><p><b>Built</b> Uncertainty maps with MC-Dropout, so the output also shows where the model is unsure.</p></div></li>
+</ul>
+</div></section>
+
+<section class="band tint" id="projects"><div class="in">
+<div class="head"><h2>Things I've been building</h2><p>Some were for hackathons, some for clients, some because I wanted to see how they worked.</p></div>
+<div class="work">
+<article class="big"><figure><svg viewBox="0 0 560 360" role="img" aria-label="A satellite passing over farmland, with cloud on one side and clear ground on the other">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0d1a55"/><stop offset="1" stop-color="#2f62d8"/></linearGradient></defs>
+<rect width="560" height="360" fill="url(#sky)"/><g fill="#fff"><circle cx="60" cy="50" r="2"/><circle cx="140" cy="92" r="2"/><circle cx="430" cy="40" r="2"/><circle cx="510" cy="104" r="2"/><circle cx="380" cy="96" r="1.5"/><circle cx="210" cy="30" r="1.5"/></g>
+<path d="M280 104 90 360h380z" fill="#7fa4ff" opacity=".28"/>
+<path d="M0 250q280-70 560 0v110H0z" fill="#5d9c59"/><path d="M0 250q140-35 280-35l-36 145H0z" fill="#8fbd6a"/><path d="M60 238l110-17-40 139H0v-60z" fill="#e8c98a"/><path d="M330 217l120 14 50 129H350z" fill="#c98f55"/><path d="M280 215q-40 50 20 80t0 65" fill="none" stroke="#2f7fd0" stroke-width="16"/><path d="M450 231l110 19v50l-86-10z" fill="#e8c98a"/>
+<path d="M56 318a30 30 0 0 1 2-60 46 46 0 0 1 84-14 38 38 0 0 1 60 26 25 25 0 0 1-4 48z" fill="#a9bfe9"/><path d="M50 306a30 30 0 0 1 2-60 46 46 0 0 1 84-14 38 38 0 0 1 60 26 25 25 0 0 1-4 48z" fill="#fff"/>
+<g transform="translate(280 78) rotate(-12)"><path d="M-128-22h84v44h-84zM44-22h84v44H44z" fill="#ffd145"/><path d="M-100-22v44M-72-22v44M72-22v44M100-22v44M-128 0h84M44 0h84" stroke="#b98412" stroke-width="3"/><path d="M-44-4h88v8h-88z" fill="#c9d5f7"/><rect x="-26" y="-32" width="52" height="60" rx="5" fill="#e6ecff"/><path d="M6-32h15a5 5 0 0 1 5 5v50a5 5 0 0 1-5 5H6z" fill="#9db1ea"/><path d="M-16 28h32l8 16h-48z" fill="#ff6b4a"/></g></svg></figure>
+<div><h3>Seeing under the clouds</h3><p>For ISRO BAH 2026, my team and I worked on removing cloud from LISS-IV satellite images. The network (DSen2-CR) combines optical bands with Sentinel-1 radar, which can see through cloud. I led the team and learned most of the remote sensing side as we went.</p><p>On held-out validation data, PSNR went from 18.25 to 24.68 dB and SSIM from 0.64 to 0.75. A lot of the work was less glamorous: a GDAL pipeline to reproject, align and check the images.</p><p class="with">PyTorch, GDAL, Earth Engine, GCP</p></div></article>
+
+<article><figure><svg viewBox="0 0 480 280" role="img" aria-label="A report and a ledger side by side with one line that does not match"><rect width="480" height="280" fill="#ffd145"/><path d="M82 52h150v228H82z" fill="#d9a51a"/><path d="M70 40h150v240H70z" fill="#fff"/><path d="M90 66h80" stroke="#0d1633" stroke-width="10"/><path d="M90 98h110M90 120h110M90 142h70M90 208h110M90 230h90" stroke="#b5c5f3" stroke-width="7"/><path d="M84 162h122v26H84z" fill="#ffb5a3"/><path d="M92 175h94" stroke="#0d1633" stroke-width="7"/><path d="M272 52h150v228H272z" fill="#d9a51a"/><path d="M260 40h150v240H260z" fill="#fff"/><path d="M260 40h150v36H260z" fill="#1f49c6"/><path d="M260 106h150M260 136h150M260 166h150M260 196h150M260 226h150M340 76v204" stroke="#c9d5f7" stroke-width="3"/><path d="M274 92h40M274 121h48M274 211h44M352 92h40M352 121h30M352 211h38" stroke="#7f92cc" stroke-width="7"/><path d="M206 175h84" stroke="#ff6b4a" stroke-width="5" stroke-dasharray="9 7"/><circle cx="336" cy="181" r="40" fill="#dfe8ff" stroke="#0d1633" stroke-width="9"/><path d="M365 211l38 40" stroke="#0d1633" stroke-width="15" stroke-linecap="round"/><path d="M336 160v24M336 196v3" stroke="#ff6b4a" stroke-width="9" stroke-linecap="round"/></svg></figure>
+<h3>PRAMAAN</h3><p>What if a model could compare what a company's management says with what its filings show? It flags things like ghost receivables and inflated EBITDA. I fine-tuned Llama-3 on synthetic data and hosted it myself on a T4. It reached the finals of the NFRA hackathon at IIT Kanpur.</p><p class="with">Llama-3, Ollama, FastAPI, SQLAlchemy, React 19. <a href="https://github.com/Water-Plane/WaterPlane_PRAMAAN">PRAMAAN code</a></p></article>
+
+<article><figure><svg viewBox="0 0 480 280" role="img" aria-label="A phone stuck in a boot loop, connected by cable to a chip"><rect width="480" height="280" fill="#ff6b4a"/><rect x="112" y="34" width="136" height="270" rx="20" fill="#c9452a"/><rect x="100" y="22" width="136" height="282" rx="20" fill="#0d1633"/><rect x="109" y="32" width="118" height="272" rx="12" fill="#1b2a63"/><g class="spin"><circle cx="168" cy="132" r="34" fill="none" stroke="#ffd145" stroke-width="9" stroke-dasharray="160 54"/><path d="M190 88l16 26-29 3z" fill="#ffd145"/><circle cx="168" cy="132" r="45" fill="none"/></g><path d="M138 206h60M150 222h36" stroke="#7f92cc" stroke-width="6"/><path d="M236 170c40 0 30-40 74-40" fill="none" stroke="#0d1633" stroke-width="9"/><path d="M322 92h96v96h-96z" fill="#c9452a"/><path d="M322 70v-14M346 70v-14M370 70v-14M394 70v-14M322 180v14M346 180v14M370 180v14M394 180v14M304 92h-14M304 112h-14M304 152h-14M412 92h14M412 112h14M412 132h14M412 152h14" stroke="#ffe0d8" stroke-width="7"/><rect x="304" y="70" width="108" height="110" rx="8" fill="#0d1633"/><rect x="326" y="92" width="64" height="66" rx="4" fill="#2c3b78"/><circle cx="318" cy="84" r="4" fill="#ffd145"/></svg></figure>
+<h3>Kernels and custom ROMs</h3><p>This is where the breaking started, back when I was 14. I've contributed to the SM6225 kernel tree and the AOSP device tree for the Xiaomi spes, and built ROMs for three phones. More than one came back from a bootloop.</p><p class="with">C, Bash, cross-compilation, ADB. <a href="https://github.com/iamharshit188/tree">Device trees</a>, <a href="https://github.com/iamharshit188/roms">ROM builds</a></p></article>
+
+<article><figure><svg viewBox="0 0 480 280" role="img" aria-label="Two phones, one showing a shop and one showing a video lesson"><rect width="480" height="280" fill="#1f8a86"/><rect x="92" y="44" width="136" height="260" rx="20" fill="#145e5b"/><rect x="80" y="32" width="136" height="272" rx="20" fill="#0d1633"/><rect x="88" y="40" width="120" height="264" rx="13" fill="#fff"/><path d="M100 60h56" stroke="#0d1633" stroke-width="8"/><rect x="100" y="78" width="44" height="58" rx="6" fill="#ffd145"/><rect x="152" y="78" width="44" height="58" rx="6" fill="#bcd4ff"/><rect x="100" y="162" width="44" height="58" rx="6" fill="#ffb5a3"/><rect x="152" y="162" width="44" height="58" rx="6" fill="#a8dcd6"/><path d="M114 98h16v24h-16z" fill="#0d1633"/><path d="M162 114h24l-6-14h-8z" fill="#1f49c6"/><circle cx="122" cy="191" r="12" fill="#ff6b4a"/><path d="M166 178h16v26h-16z" fill="#1f8a86"/><path d="M100 147h30M152 147h24M100 231h26M152 231h32" stroke="#7f92cc" stroke-width="6"/><rect x="100" y="244" width="96" height="24" rx="6" fill="#1f49c6"/><rect x="276" y="64" width="136" height="240" rx="20" fill="#145e5b"/><rect x="264" y="52" width="136" height="252" rx="20" fill="#0d1633"/><rect x="272" y="60" width="120" height="244" rx="13" fill="#fff"/><path d="M272 82h120v78H272z" fill="#1f49c6"/><path d="M322 104l26 17-26 17z" fill="#ffd145"/><path d="M284 178h70" stroke="#0d1633" stroke-width="8"/><path d="M284 200h96M284 218h80" stroke="#b5c5f3" stroke-width="6"/><path d="M284 244h96" stroke="#dfe8ff" stroke-width="9"/><path d="M284 244h52" stroke="#ff6b4a" stroke-width="9"/></svg></figure>
+<h3>Two Flutter apps</h3><p>A shopping app with catalogue, cart, checkout and live stock from Supabase. Getting it to scroll smoothly across different Android screens took some patience. The other is a learning app for an Australian client, where I chose the stack and wrote the technical spec.</p><p class="with">Flutter, Dart, Supabase, Stripe, Firebase Cloud Messaging</p></article>
+
+<article><figure><svg viewBox="0 0 480 280" role="img" aria-label="A city skyline in haze with an air quality curve above it"><defs><linearGradient id="haze" x2="0" y2="1"><stop stop-color="#7fb2f0"/><stop offset="1" stop-color="#ffe2a8"/></linearGradient></defs><rect width="480" height="280" fill="url(#haze)"/><circle cx="372" cy="92" r="36" fill="#fff3cf"/><path d="M0 190h44v-34h40v20h36v-52h34v66h40v-40h50v26h38v-60h30v48h48v-24h42v38h40v-18h38v130H0z" fill="#9aa9d6"/><path d="M0 226h60v-34h46v24h50v-50h20v-18h8v18h22v60h54v-38h52v28h44v-52h40v36h40v-20h44v106H0z" fill="#33468f"/><path d="M0 248h480v32H0z" fill="#0d1633"/><path d="M0 214c70-18 100 12 170-2s120 10 180-4 90 8 130 0v22c-60 14-90-6-150 4s-120-8-180 4-100-10-150 0z" fill="#fff" opacity=".6"/><path d="M28 104c50-60 80 24 128-14s66-54 108-12 60 36 84 22" fill="none" stroke="#0d1633" stroke-width="6" stroke-linecap="round"/><circle cx="348" cy="100" r="10" fill="#ff6b4a" stroke="#0d1633" stroke-width="5"/></svg></figure>
+<h3>Vaayu Darshak</h3><p>An attempt at forecasting air quality for a neighbourhood instead of a whole city, using ISRO's EOS-6 satellite data. No single model was the answer, so it blends a CNN, an LSTM and ARIMA. Made for ISRO BAH 2025.</p><p class="with">Python, Flutter, Supabase. <a href="https://github.com/iamharshit188/isro_hackathon-bah2025">Vaayu Darshak code</a></p></article>
+
+<article><figure><svg viewBox="0 0 480 280" role="img" aria-label="A drone in flight inside a tracking box with its path behind it"><defs><linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#bcd4ff"/><stop offset="1" stop-color="#f3f6ff"/></linearGradient></defs><rect width="480" height="280" fill="url(#dusk)"/><path d="M0 232l90-54 70 38 100-66 90 60 60-34 70 40v64H0z" fill="#9db1ea"/><path d="M0 254l120-34 130 26 120-32 110 28v38H0z" fill="#1f49c6"/><path d="M26 206c60-10 70-70 130-66" fill="none" stroke="#ff6b4a" stroke-width="5" stroke-dasharray="4 13" stroke-linecap="round"/><g transform="translate(270 118)"><path d="M-74-22h148" stroke="#0d1633" stroke-width="9" stroke-linecap="round"/><path d="M-68-22v-15M68-22v-15" stroke="#0d1633" stroke-width="7"/><path d="M-104-38h72M32-38h72" stroke="#5a6cae" stroke-width="7" stroke-linecap="round"/><path d="M-34-34h68l12 24-20 22h-52l-20-22z" fill="#0d1633"/><path d="M-34-34h68l6 12h-80z" fill="#34458c"/><path d="M-24 12l-16 28M24 12l16 28M-52 40h24M28 40h24" stroke="#0d1633" stroke-width="6" stroke-linecap="round"/><circle cy="6" r="12" fill="#ffd145"/><circle cy="6" r="5" fill="#0d1633"/></g><path d="M150 82V48h34M356 48h34v34M390 146v34h-34M184 180h-34v-34" fill="none" stroke="#ff6b4a" stroke-width="7"/></svg></figure>
+<h3>AeroGuard</h3><p>I wanted to see if a small machine could spot and follow a drone in live video. Detection came from YOLOv8. Turning those boxes into a path over time, with my own NumPy parser, was where I learned the most.</p><p class="with">Python, YOLOv8, OpenCV, NumPy</p></article>
+
+<article><figure><svg viewBox="0 0 480 280" role="img" aria-label="Resumes being sorted into trays"><rect width="480" height="280" fill="#bcd4ff"/><g transform="translate(76 34) rotate(-8)"><path d="M10 10h118v160H10z" fill="#7f9fe6"/><path d="M0 0h118v160H0z" fill="#fff"/><circle cx="28" cy="30" r="14" fill="#ffd145"/><path d="M52 24h48M52 38h32" stroke="#0d1633" stroke-width="6"/><path d="M16 66h86M16 82h86M16 98h60M16 120h86M16 136h70" stroke="#b5c5f3" stroke-width="6"/></g><g transform="translate(170 30) rotate(6)"><path d="M10 10h118v160H10z" fill="#7f9fe6"/><path d="M0 0h118v160H0z" fill="#fff"/><circle cx="28" cy="30" r="14" fill="#ff6b4a"/><path d="M52 24h48M52 38h40" stroke="#0d1633" stroke-width="6"/><path d="M16 82h86M16 98h74M16 120h86M16 136h50" stroke="#b5c5f3" stroke-width="6"/><path d="M12 58h94v16H12z" fill="#ffe59a"/></g><path d="M302 112h52m-18-18 20 18-20 18" fill="none" stroke="#0d1633" stroke-width="8"/><g><path d="M372 62h84v40h-84z" fill="#1f49c6"/><path d="M382 48h64v22h-64z" fill="#fff"/><path d="M372 70h84v32h-84z" fill="#1f49c6"/><path d="M382 104h64v22h-64z" fill="#fff"/><path d="M372 126h84v32h-84z" fill="#ff6b4a"/><path d="M382 160h64v22h-64z" fill="#fff"/><path d="M372 182h84v32h-84z" fill="#1f8a86"/></g><path d="M0 244h480v36H0z" fill="#1f49c6"/></svg></figure>
+<h3>Resume screening</h3><p>A team project. An LLM turns messy resume PDFs into neat fields, then a plain TF-IDF and RandomForest classifier sorts them by role. A good reminder that the simple model is often enough.</p><p class="with">scikit-learn, NLTK, Groq, Streamlit</p></article>
+</div>
+<div class="more"><p id="repomsg" role="status">There are more half-finished and finished things on GitHub.</p><div class="go"><button class="btn" id="load">Show my repos here</button><a class="btn" href="https://github.com/iamharshit188">Open GitHub</a></div><ul id="repos"></ul></div>
+</div></section>
+
+<section class="band" id="experience"><div class="in">
+<div class="head"><h2>Where I've been learning on the job</h2></div>
+<ul class="rows">
+<li><span class="d">Feb 2026 to Apr 2026<br>Remote</span><div><h3>Full stack engineer, Automateo.info</h3><p>Built a CRM in Next.js and Supabase. Seven levels of access taught me to put permission rules in the database (Row-Level Security) and not just in the interface. Also a 13-step sales pipeline with quotations, GST calculation and PDF generation.</p></div></li>
+<li><span class="d">Dec 2025 to Feb 2026<br>Remote, freelance</span><div><h3>Full stack developer, Legal Arena</h3><p>A publishing app for readers, writers and admins, with blog management and moderation on Firebase.</p></div></li>
+<li><span class="d">Sep 2025 to Jan 2026<br>Remote, contract</span><div><h3>Full stack developer, Tannex &amp; Curio</h3><p>An online store with Razorpay payments, live shipping rates, and an inventory dashboard with low-stock alerts. Spent a good while on slow SQL queries and indexes.</p></div></li>
+<li><span class="d">Jan 2024 to May 2026<br>Lucknow</span><div><h3>Founder and engineering lead, WaterPlane</h3><p>A small digital agency with a team of three. We worked on CRM, legal and e-commerce projects, plus one client in Australia. I wrote Python backends around LLM workflows, automated repetitive work, and looked after our own servers: Nginx, SSL and Cloudflare.</p></div></li>
+<li><span class="d">Mar 2023 to Dec 2023<br>Remote, internship</span><div><h3>Web developer, Felicita Films</h3><p>Helped deploy and speed up production sites, mostly through component clean-up and lazy loading.</p></div></li>
+<li><span class="d">Apr 2018 to Jan 2023<br>Open source</span><div><h3>Android and kernel tinkering, aosp-devs</h3><p>Custom ROMs for the OnePlus 9RT, Redmi Note 7 and Redmi Note 11, and work on the SM6225 kernel tree.</p></div></li>
+</ul>
+</div></section>
+
+<section class="band tint"><div class="in two">
+<div><h2>Tools I reach for</h2><dl class="kit">
+<div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, Dart, C, C++, SQL, Bash</dd></div>
+<div><dt>Machine learning</dt><dd>PyTorch, scikit-learn, NumPy, Pandas, OpenCV, NLTK, CNNs, LSTMs</dd></div>
+<div><dt>Working with LLMs</dt><dd>Llama-3, Ollama, Groq, fine-tuning, RAG, agentic pipelines, MCP</dd></div>
+<div><dt>Web and mobile</dt><dd>Next.js, React, Tailwind CSS, Flutter, Android SDK</dd></div>
+<div><dt>Backend and data</dt><dd>FastAPI, Node.js, Express, gRPC, PostgreSQL, Supabase, Firebase, SQLAlchemy, GDAL, Earth Engine</dd></div>
+<div><dt>Running it</dt><dd>Linux, Docker, Nginx, GCP, Cloudflare, Vercel, Lightning AI</dd></div></dl></div>
+<div><h2>Hackathons and study</h2><ul class="plain">
+<li><b>Celesta Hackathon, IIT Patna</b><span>First place, with PsiFur AI: describe a physics setup in plain words, get a simulation. <a href="https://github.com/iamharshit188/Celesta_Hackathon">PsiFur AI code</a></span></li>
+<li><b>Samsung Hackathon, BBDU</b><span>Winner, with a web app for farmers</span></li>
+<li><b>NFRA Finance Hackathon, IIT Kanpur</b><span>Finalist, with PRAMAAN</span></li>
+<li><b>TIET Nationals</b><span>Second among 100+ in competitive programming</span></li>
+<li><b>Google India, The Big Code 2026</b><span>Qualifier</span></li>
+<li><b>B.Tech, Computer Science and Engineering</b><span>Babu Banarasi Das University, Lucknow. Aug 2023 to 2027 (expected), CGPA 7.8</span></li></ul></div>
+</div></section>
+
+<section class="band end" id="contact"><h2>Got something to try?</h2><p>I'm open to freelance projects and full-time roles, and happy to talk through something that's broken.</p>
+<div class="go"><a class="btn on" href="mailto:tech.harshit.tiwari@gmail.com"><svg viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Email me</a><a class="btn" href="https://linkedin.com/in/iamharshit188">LinkedIn</a></div></section>
+</main>
+<footer>Harshit Tiwari, Lucknow. <button id="openterm">Open the terminal</button></footer>
+<dialog id="term" aria-label="Terminal"><div id="log" role="log">Type help to see what works. Breaking it is allowed.
+</div><form id="tform"><label for="cmd">$</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" id="closeterm">Close</button></form></dialog>
+<script src="assets/site.js" defer></script>
 </body>
 </html>

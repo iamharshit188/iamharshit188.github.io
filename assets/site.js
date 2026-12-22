@@ -6,17 +6,16 @@ const clock=()=>new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2
 const part=h=>h<5||h>=19?'night':h<8?'dawn':h<16?'day':'dusk';
 const note=t=>{const n=$('#note');n.textContent=t;n.classList.add('on');clearTimeout(n.t);n.t=setTimeout(()=>n.classList.remove('on'),2200)};
 let tone='auto';try{tone=localStorage.tone||tone}catch{}
-if(!$(`[data-at="${CSS.escape(tone)}"]`))tone='auto';
+const pick=$('#tone');pick.value=tone;if(!pick.value)pick.value=tone='auto';
 const paint=()=>{
   const now=clock();root.dataset.time=tone==='auto'?part(+now.slice(0,2)):tone;
-  $('#now').textContent=now+' in Lucknow';
+  const n=$('#now');if(n)n.textContent=now;
   $$('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===root.dataset.look));
-  $$('[data-at]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.at===tone));
   $('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--bg').trim();
 };
 const look=l=>{root.dataset.look=l;try{localStorage.look=l}catch{}if(l==='minimal')sound(false);paint()};
 $$('[data-set]').forEach(b=>b.onclick=()=>look(b.dataset.set));
-$$('[data-at]').forEach(b=>b.onclick=()=>{tone=b.dataset.at;try{localStorage.tone=tone}catch{}paint()});
+pick.onchange=()=>{tone=pick.value;try{localStorage.tone=tone}catch{}paint()};
 
 // Sound: an original piece, made up as it plays. Slow pads underneath,
 // soft plucked notes wandering over them, and a long echo. Nothing is downloaded.

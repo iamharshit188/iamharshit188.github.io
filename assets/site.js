@@ -1,10 +1,17 @@
 {
 const $=s=>document.querySelector(s),root=document.documentElement;
 $('#theme').onclick=()=>{
-  const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+  const dark=root.dataset.theme!=='light';
   root.dataset.theme=dark?'light':'dark';
   try{localStorage.theme=root.dataset.theme}catch{}
 };
+
+// Soft light that follows the pointer across a card
+addEventListener('pointermove',e=>{
+  const c=e.target.closest?.('.card');if(!c)return;
+  const r=c.getBoundingClientRect();
+  c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px');
+},{passive:true});
 
 // GitHub repos: only fetched when someone asks for them
 const load=$('#load');

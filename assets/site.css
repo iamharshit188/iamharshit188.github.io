@@ -1,34 +1,49 @@
 @font-face{font-family:"Plex Mono";src:url(plex-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Plex Mono";src:url(plex-mono-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(plex-mono-400i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 /* minimal */
 :root{color-scheme:light;--bg:#f7f4ed;--ink:#1d1a16;--soft:#625b52;--line:#a59c8f;--hot:#b4691f;--lit:#f7f4ed}
 /* ambient: one palette for each part of the day in Lucknow */
-[data-look=ambient]{--hot:currentColor;--bg:#d9dfdc;--lit:#f1f4ee;--ink:#1a2220;--soft:#47524f;--line:#94a29d}
-[data-look=ambient][data-time=dawn]{--bg:#e6d3c8;--lit:#fbeadb;--ink:#2a1f1b;--soft:#5e4a42;--line:#b89c8f}
-[data-look=ambient][data-time=dusk]{--bg:#d8a582;--lit:#f2c79a;--ink:#28150c;--soft:#51301f;--line:#a06f50}
-[data-look=ambient][data-time=night]{color-scheme:dark;--bg:#12161d;--lit:#212a37;--ink:#dde1e7;--soft:#a3acb9;--line:#4d5766}
+[data-look=ambient]{--hot:#3d6a5c;--bg:#d9dfdc;--lit:#f1f4ee;--ink:#1a2220;--soft:#47524f;--line:#94a29d}
+[data-look=ambient][data-time=dawn]{--bg:#e6d3c8;--lit:#fbeadb;--ink:#2a1f1b;--soft:#5e4a42;--line:#b89c8f;--hot:#a5472b}
+[data-look=ambient][data-time=dusk]{--bg:#d8a582;--lit:#f2c79a;--ink:#28150c;--soft:#51301f;--line:#a06f50;--hot:#8c2f12}
+[data-look=ambient][data-time=night]{color-scheme:dark;--bg:#12161d;--lit:#212a37;--ink:#dde1e7;--soft:#a3acb9;--line:#4d5766;--hot:#e0b36a}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);-webkit-text-size-adjust:100%;transition:background-color 1.2s}
 body{margin:0 auto;max-width:768px;padding:clamp(28px,8vh,72px) 24px 56px;color:var(--ink);font:15px/1.6 "Plex Mono",ui-monospace,Menlo,Consolas,monospace;overflow-wrap:break-word;transition:color 1.2s}
 h1,h2,h3,p,ul{margin:0;padding:0;font-size:inherit}ul{list-style:none}
-h1{font-size:24px;line-height:1.3;font-weight:600}h2{font-size:19px;font-weight:600;margin:44px 0 8px}h3{font-weight:600;display:inline}
+h1{position:relative;padding-bottom:18px;font-size:clamp(33px,11.1vw,66px);line-height:1;white-space:nowrap;letter-spacing:-.055em;font-weight:600;width:fit-content}
+h1 svg{position:absolute;left:0;bottom:0;width:100%;height:14px;overflow:visible;fill:none;stroke:var(--hot);stroke-width:3;stroke-linecap:round}
+h2{display:flex;align-items:baseline;gap:14px;font-size:24px;letter-spacing:-.035em;font-weight:600;margin:64px 0 12px}h2::after{content:"";flex:1;border-bottom:2px solid var(--ink)}h2 small{order:1;font-size:14px;font-weight:400;letter-spacing:0;color:var(--soft)}h3{font-weight:600;display:inline}
 p{margin-top:16px}.soft,.d{color:var(--soft)}
-a,button{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:4px}
-a:hover,button:hover{text-decoration-color:var(--hot)}
+a,button{color:inherit;text-decoration:none}
+/* underline: a thin rule that is always there, and a heavier one that draws over it */
+a:not(.btn),summary h3{background:linear-gradient(var(--hot),var(--hot)) 0 100%/0 3px no-repeat,linear-gradient(var(--line),var(--line)) 0 100%/100% 1px no-repeat;padding-bottom:2px;transition:background-size .28s cubic-bezier(.3,.7,.2,1)}
+a:not(.btn):hover,a:not(.btn):focus-visible,summary:hover h3,details[open]>summary h3{background-size:100% 3px,100% 1px}
 button{font:inherit;background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px}[hidden]{display:none!important}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px}.top p{margin:2px 0 0}
-.look{display:flex;gap:16px;align-items:flex-start}.look button,.times button{padding:6px 0;text-decoration-color:transparent;color:var(--soft)}.look [aria-pressed=true],.times [aria-pressed=true]{color:var(--ink);text-decoration-color:currentColor}
-.links{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:12px}.links a{padding:4px 0}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px}.top p{margin:10px 0 0}
+/* buttons: a hard edge underneath that gives when pressed */
+.btn,.look,.times{border:1.5px solid var(--ink);border-radius:3px;box-shadow:0 3px 0 var(--ink)}
+.btn{color:var(--ink);display:inline-flex;justify-content:center;align-items:center;min-height:42px;padding:0 16px;background:var(--lit);transition:translate .08s,box-shadow .08s,background-color .2s}
+.btn:hover{background:var(--ink);color:var(--bg)}.btn:active{translate:0 3px;box-shadow:0 0 0 var(--ink)}
+.btn.on{background:var(--ink);color:var(--bg);box-shadow:0 3px 0 var(--hot)}.btn.on:active{box-shadow:0 0 0 var(--hot)}.btn.on:hover{background:var(--lit);color:var(--ink)}
+.look,.times{display:flex;align-self:flex-start;background:var(--lit);overflow:hidden}.look button,.times button{min-height:36px;padding:0 13px;color:var(--soft)}.look button+button,.times button+button{border-left:1.5px solid var(--ink)}
+.look button:not([aria-pressed=true]):hover,.times button:not([aria-pressed=true]):hover{color:var(--ink)}.look [aria-pressed=true],.times [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.links{display:flex;flex-wrap:wrap;gap:14px 12px;margin-top:26px}
+.lead{text-wrap:balance;font-size:20px;line-height:1.85;margin-top:30px}.lead i{color:var(--hot)}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.brk{cursor:default;white-space:nowrap}.brk b{display:inline-block;font-weight:600;transition:transform .45s cubic-bezier(.3,1.7,.5,1)}.brk b:nth-child(1){transform:rotate(-7deg)}.brk b:nth-child(2){transform:translateY(3px) rotate(6deg)}.brk b:nth-child(3){transform:translateY(-2px) rotate(-4deg)}.brk b:nth-child(4){transform:translateY(4px) rotate(11deg)}.brk b:nth-child(5){transform:translateY(-1px) rotate(-10deg)}
+.brk:hover b:nth-child(odd){transform:translateY(13px) rotate(-38deg)}.brk:hover b:nth-child(even){transform:translateY(-9px) rotate(34deg)}
+.bld{font-weight:600;border:1.5px solid var(--ink);border-radius:3px;padding:0 6px 1px;box-shadow:0 2px 0 var(--ink);white-space:nowrap}
 /* a row: name, what it is, and more when you open it */
 summary{cursor:pointer;list-style:none;padding:5px 0;display:flex;justify-content:space-between;gap:16px}summary::-webkit-details-marker{display:none}
-summary h3{text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:4px}summary:hover h3{text-decoration-color:var(--hot)}
-summary::after{content:"+";color:var(--soft);flex:none}details[open]>summary::after{content:"\2212"}
-.in{padding:2px 40px 18px 0;color:var(--soft)}.in p{margin:0 0 8px}.in p:last-child{margin:0}.in a{color:var(--ink)}
+summary>span{flex:0 1 auto}.dots{flex:1;align-self:flex-start;margin-top:15px;min-width:24px;height:0;border-bottom:2px dotted var(--line)}
+summary::after{content:"+";font-weight:600;flex:none;width:22px;height:22px;line-height:18px;text-align:center;border:1.5px solid var(--line);border-radius:3px;transition:border-color .2s}details[open]>summary::after{content:"\2212"}summary:hover::after,details[open]>summary::after{border-color:var(--ink)}
+.in{margin:6px 0 20px;padding:2px 40px 2px 18px;border-left:3px solid var(--hot);color:var(--soft)}.in p{margin:0 0 8px}.in p:last-child{margin:0}.in a{color:var(--ink)}.in .kit{font-style:italic}
 .rows li{padding:5px 0}.rows a{font-weight:600}.w{white-space:nowrap}
-#q{font:inherit;font-size:16px;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0;width:100%;max-width:340px;margin-top:8px}
-footer{margin-top:56px;color:var(--soft);display:flex;flex-wrap:wrap;gap:0 24px;justify-content:space-between}footer button{padding:6px 0}
-.times{display:none;flex-wrap:wrap;gap:0 16px}[data-look=ambient] .times{display:flex}
+#q{font:inherit;font-size:16px;color:inherit;background:none;border:1.5px solid var(--ink);border-radius:3px;min-height:44px;padding:0 12px;width:100%;max-width:360px;margin-top:14px}
+footer{margin-top:72px;padding-top:22px;border-top:2px solid var(--ink);align-items:center;color:var(--soft);display:flex;flex-wrap:wrap;gap:20px 24px;justify-content:space-between}
+:root:not([data-look=ambient]) .times{display:none}
 dialog{width:min(600px,calc(100vw - 32px));border:1px solid var(--line);padding:18px;color:var(--ink);background:var(--bg);font:inherit}dialog::backdrop{background:#0006}
 #log{height:min(300px,45vh);overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}#tform{display:flex;gap:10px;align-items:center}#cmd{flex:1;font:inherit;font-size:16px;color:inherit;background:none;border:0;outline:0;min-height:44px}
 /* window light. The blur is painted once; only the finished layer moves */
@@ -36,6 +51,11 @@ dialog{width:min(600px,calc(100vw - 32px));border:1px solid var(--line);padding:
 .light svg{position:absolute;left:50%;top:0;width:max(900px,96vw);height:auto;translate:-42% 0;filter:blur(9px);fill:var(--lit)}
 .light .leaf{fill:var(--bg)}
 @media(prefers-reduced-motion:no-preference){[data-look=ambient] .light{animation:sway 19s ease-in-out infinite alternate}}
+@media(prefers-reduced-motion:no-preference){h1 svg{animation:draw .9s .25s cubic-bezier(.5,0,.2,1) backwards}details[open]>.in{animation:open .25s ease-out}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@keyframes draw{from{clip-path:inset(-6px 100% -6px -6px)}to{clip-path:inset(-6px)}}@keyframes open{from{opacity:0;transform:translateY(-6px)}}
 @keyframes sway{from{transform:rotate(-.7deg) translate(-8px,0)}to{transform:rotate(.9deg) translate(12px,8px)}}
-@media(max-width:600px){body{padding-inline:20px}summary{padding:8px 0}.rows li{padding:8px 0}.in{padding-right:24px}.links a{padding:8px 0}.look button,.times button,footer button{padding:11px 0}}
+@media(max-width:740px){.top{flex-direction:column;gap:22px}}
+@media(max-width:600px){body{padding-inline:20px}summary .d{display:block}.links .btn{flex:1 1 40%}summary{padding:9px 0}.dots{display:none}.rows li{padding:8px 0}.in{padding-right:8px}.lead{font-size:18px}.look button,.times button{min-height:44px}.btn{min-height:46px}}
+@media(max-width:480px){.times{flex-wrap:wrap;width:100%}.times button{flex:1;padding:0 8px}#now{flex-basis:100%;border-bottom:1.5px solid var(--ink)}#now+button{border-left:0}}
 @media print{.look,.light,footer{display:none}}

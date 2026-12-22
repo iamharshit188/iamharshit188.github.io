@@ -17,6 +17,13 @@ $$('[data-at]').forEach(b=>b.onclick=()=>{picked=b.dataset.at;paint()});
 $('#now').onclick=()=>{picked=null;paint()};
 paint();setInterval(paint,30000);
 
+// Copy the email address
+const copy=$('#copy');
+copy.onclick=async()=>{
+  const mail='tech.harshit.tiwari@gmail.com';
+  try{await navigator.clipboard.writeText(mail);copy.textContent='Copied'}catch{copy.textContent=mail}
+  setTimeout(()=>copy.textContent='Copy address',2500)};
+
 // The rest of the repos, fetched only when asked for
 const load=$('#load');
 if(load)load.onclick=async()=>{
@@ -29,7 +36,7 @@ if(load)load.onclick=async()=>{
     list.replaceChildren(...repos.map(x=>{
       const li=document.createElement('li'),a=document.createElement('a'),s=document.createElement('span');
       a.href=x.html_url;a.textContent=x.name;s.className='d';
-      const t=x.description||x.language;s.textContent=t?' - '+t:'';
+      const t=x.description||x.language;s.textContent=t?' '+t:'';
       li.append(a,s);return li}));
     const count=()=>{const t=q.value.toLowerCase();let n=0;for(const li of list.children){li.hidden=!li.textContent.toLowerCase().includes(t);n+=!li.hidden}msg.textContent=n+' repos, newest changes first.'};
     q.oninput=count;count();load.hidden=true;q.hidden=false;
